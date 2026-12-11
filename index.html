@@ -2,54 +2,60 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>多益 850+ 高分單字複習神器</title>
-  <!-- Tailwind CSS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>多益 850+ 金色證書單字教練</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans TC -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
-          },
-          colors: {
-            navy: {
-              DEFAULT: '#1E293B',
-              light: '#334155',
-              dark: '#0F172A'
-            },
-            amberGold: {
-              DEFAULT: '#D97706',
-              light: '#F59E0B',
-              soft: '#FEF3C7'
-            }
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
-    /* 手機觸控優化與清爽淺色基底 */
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --accent-gold: #d97706;
+      --accent-navy: #0f172a;
+    }
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
     }
     body {
-      background-color: #E2E8F0;
-      color: #0F172A;
-      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       margin: 0;
-      padding: 0;
-      overflow-x: hidden;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      overscroll-behavior-y: none;
     }
-    /* 隱藏水平捲軸但保留流暢滑動 */
+    .card-shadow {
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(217, 119, 6, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+    }
+    .speaking-pulse {
+      animation: pulseRing 1.1s infinite;
+      background-color: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #b45309 !important;
+    }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -57,1606 +63,1346 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* 3D 閃卡翻轉效果 */
-    .perspective-1000 {
-      perspective: 1000px;
-    }
-    .transform-style-3d {
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    .backface-hidden {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .rotate-y-180 {
-      transform: rotateY(180deg);
-    }
-    /* 自測模式遮罩模糊效果 */
-    .masked-blur {
-      filter: blur(7px);
-      user-select: none;
-      opacity: 0.35;
-      transition: all 0.22s ease;
-    }
-    .unmasked-clear {
-      filter: blur(0px);
-      opacity: 1;
-      transition: all 0.22s ease;
-    }
-    /* 底部安全間距 (支援 iPhone 底部橫條) */
-    .pb-safe {
-      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
-    }
-    .bottom-nav-safe {
-      padding-bottom: calc(0.55rem + env(safe-area-inset-bottom));
-    }
-    /* 播放中喇叭脈動效果 */
-    @keyframes pulseSound {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.16); background-color: #FEF3C7; border-color: #F59E0B; }
-    }
-    .audio-playing {
-      animation: pulseSound 0.7s infinite ease-in-out;
-      color: #D97706 !important;
-    }
   </style>
 </head>
-<body class="min-h-screen flex justify-center bg-slate-200/80">
+<body>
 
-  <!-- 手機版主框架 (桌機置中顯示為 480px 精緻 App 視窗，手機滿版) -->
-  <div id="app" class="w-full max-w-[480px] min-h-screen bg-[#F8FAFC] text-slate-900 relative shadow-xl border-x border-slate-200/80 flex flex-col">
-
-    <!-- ==================== 頂部目標儀表板 Header ==================== -->
-    <header class="px-4 pt-3.5 pb-3 bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
-      <div class="bg-gradient-to-br from-white via-slate-50 to-amber-50/40 rounded-2xl p-3.5 border border-slate-200/90 shadow-sm">
-        <div class="flex items-center justify-between gap-3">
-          <!-- 左側目標分數金色圓環徽章 -->
-          <button onclick="openSettingsModal()" class="relative w-16 h-16 rounded-full flex flex-col items-center justify-center shrink-0 border-2 border-amber-500 bg-amber-50 shadow-inner active:scale-95 transition" title="點擊編輯多益目標">
-            <svg class="w-3.5 h-3.5 text-amber-600 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15l-3.5 2 1-4-3-2.5 4-.5L12 6l1.5 4 4 .5-3 2.5 1 4z"/>
-            </svg>
-            <span id="headerTargetScore" class="text-lg font-extrabold text-slate-900 leading-none">850</span>
-          </button>
-
-          <!-- 中間考試倒數與 1/31 目標說明 -->
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h1 class="text-base font-extrabold text-slate-900 truncate">多益目標 <span id="titleTargetScore">850</span> 分</h1>
-              <button onclick="openSettingsModal()" class="text-slate-400 hover:text-amber-600 p-1 rounded-lg transition" aria-label="設定目標">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+  <!-- 頂部儀表板 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 pt-3 pb-2.5">
+    <div class="max-w-lg mx-auto">
+      <div class="flex items-center justify-between gap-2">
+        <!-- 左側分數圓環與資訊 -->
+        <div class="flex items-center gap-3">
+          <div class="relative w-14 h-14 rounded-full bg-amber-50 border-2 border-amber-500 flex flex-col items-center justify-center shrink-0">
+            <span class="text-[10px] font-bold text-amber-600 leading-none">★</span>
+            <span id="headerTargetScore" class="text-base font-extrabold text-slate-900 leading-tight">850</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base font-extrabold text-slate-900 tracking-tight">多益目標 <span id="titleTargetScore">850</span> 分</h1>
+              <button onclick="openSettingsModal()" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full border border-slate-200 transition">
+                ⚙️ 排程
               </button>
             </div>
             <p class="text-xs text-slate-600 mt-0.5">
-              📅 距離 <span id="headerExamDate" class="font-medium text-slate-800">2027/04/22</span> 還有 <strong id="headerCountdown" class="text-amber-700 font-bold">132</strong> 天
+              📅 距離 <span id="headerTargetDate" class="font-bold text-slate-800">2027/04/22</span> 還有 <span id="headerDaysLeft" class="font-bold text-amber-600">133</span> 天
             </p>
             <p class="text-[11px] text-slate-500 mt-0.5">
-              目標 01/31 前背完 <span id="headerTotalGoal" class="font-semibold text-slate-700">2,650</span> 個單字
+              每日 <span id="headerDailyQuota" class="font-bold text-slate-700">12</span> 字 · 內建零重複 <span id="headerTotalVocab" class="font-bold text-slate-700">0</span> 詞
             </p>
           </div>
-
-          <!-- 右側連續複習天數卡片 -->
-          <div class="flex flex-col items-center justify-center bg-amber-50/90 px-2.5 py-2 rounded-xl border border-amber-200/80 shrink-0">
-            <div class="flex items-center gap-1 text-amber-600 font-extrabold text-base leading-none">
-              <span>🔥</span>
-              <span id="streakCount">1</span>
-            </div>
-            <span class="text-[10px] font-medium text-slate-600 mt-1">連續複習</span>
-          </div>
         </div>
 
-        <!-- 總體單字進度條與三項計數 -->
-        <div class="mt-3">
-          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden flex">
-            <div id="barLearned" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
-            <div id="barReview" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="flex items-center justify-between text-[11px] mt-1.5 font-semibold">
-            <span class="text-emerald-700">✓ 已學會 <strong id="statLearned">0</strong></span>
-            <span class="text-amber-700">↻ 需複習 <strong id="statReview">0</strong></span>
-            <span class="text-slate-500">未標記 <strong id="statUnmarked">2,650</strong></span>
-          </div>
+        <!-- 右側連續天數 -->
+        <div class="bg-amber-50 border border-amber-200/80 rounded-2xl px-3 py-1.5 text-center shrink-0">
+          <div class="text-sm font-extrabold text-amber-600 leading-tight">🔥 <span id="streakCount">1</span></div>
+          <div class="text-[10px] font-semibold text-slate-500">連續天數</div>
         </div>
+      </div>
 
-        <!-- 真人語音控制列：美式/英式切換 + 一鍵測試與解鎖發音 -->
-        <div class="mt-2.5 pt-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-xl border border-slate-200/80">
-            <button onclick="setAudioAccent('US')" id="accentBtn-US" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-900 shadow-xs transition">
-              🇺🇸 美式真人
-            </button>
-            <button onclick="setAudioAccent('UK')" id="accentBtn-UK" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-slate-800 transition">
-              🇬🇧 英式真人
-            </button>
+      <!-- 總進度條 -->
+      <div class="mt-2.5">
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden flex">
+          <div id="barMastered" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+          <div id="barReview" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-semibold mt-1">
+          <div class="flex items-center gap-3">
+            <span class="text-emerald-600">✓ 已學會 <span id="statMastered">0</span></span>
+            <span class="text-amber-600">↻ 需複習 <span id="statReview">0</span></span>
+            <span class="text-slate-400">未標記 <span id="statUnmarked">0</span></span>
           </div>
-
-          <button onclick="testHumanAudio(this)" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-bold shadow-xs flex items-center gap-1.5 active:scale-95 transition">
-            <span>🔊</span>
-            <span>測試真人發音</span>
+          <button onclick="jumpToToday()" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800">
+            📍 回到今日
           </button>
         </div>
       </div>
-    </header>
 
-    <!-- ==================== 主要滾動內容區 ==================== -->
-    <main id="mainContent" class="flex-1 px-4 pt-3.5 pb-safe overflow-y-auto">
-
-      <!-- ==================== TAB 1: 今日單字 ==================== -->
-      <section id="tab-daily" class="space-y-3.5">
-        <!-- Day 切換列 -->
-        <div class="flex items-center justify-between bg-white px-3 py-2.5 rounded-2xl border border-slate-200/90 shadow-sm">
-          <button onclick="changeDay(-1)" id="prevDayBtn" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 active:scale-90 transition" aria-label="前一天">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      <!-- 語音與自測控制列 -->
+      <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5">
+          <button id="btnAccentUS" onclick="setAccent('US')" class="px-2.5 py-1 rounded-lg font-bold border transition bg-slate-900 text-white border-slate-900">
+            🇺🇸 美式
           </button>
-          <div class="text-center px-2">
-            <div id="dailyDayTitle" class="text-base font-extrabold text-slate-900 tracking-wide">Day 1 · 12/11 (五)</div>
-            <div id="dailyDaySubtitle" class="text-xs text-slate-500 font-medium mt-0.5">辦公室與行政 · 高頻商務用語</div>
-          </div>
-          <button onclick="changeDay(1)" id="nextDayBtn" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 active:scale-90 transition" aria-label="後一天">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <button id="btnAccentUK" onclick="setAccent('UK')" class="px-2.5 py-1 rounded-lg font-bold border transition bg-white text-slate-600 border-slate-200">
+            🇬🇧 英式
+          </button>
+          <button id="btnTestAudio" onclick="testAudioUnlock()" class="px-2.5 py-1 rounded-lg font-bold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition">
+            🔊 測音
           </button>
         </div>
 
-        <!-- 開始今日小測驗 CTA 按鈕 -->
-        <button onclick="startQuiz('daily')" class="w-full py-3.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md shadow-slate-900/10 flex items-center justify-center gap-2 active:scale-[0.98] transition">
-          <span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center text-xs font-extrabold">10</span>
-          <span>開始今日小測驗 (10 題)</span>
-          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        <button id="btnGlobalMask" onclick="toggleGlobalMask()" class="px-2.5 py-1 rounded-lg font-bold border transition bg-white text-slate-700 border-slate-200">
+          👁️ 自測遮罩：關
         </button>
+      </div>
+    </div>
+  </header>
 
-        <!-- 自測模式總開關卡片 -->
-        <div class="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-sm flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-lg shrink-0">🙈</div>
-            <div>
-              <div class="text-xs font-bold text-slate-900">自測遮罩模式</div>
-              <div class="text-[11px] text-slate-500">先遮住中文與例句，想好答案再點右側眼睛對照</div>
+  <!-- 主內容區 -->
+  <main class="max-w-lg mx-auto px-4 pt-3">
+
+    <!-- 分頁 1：今日單字 -->
+    <section id="tabToday" class="space-y-3">
+      <!-- 日期導覽列 -->
+      <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-100">
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="changeDay(-1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700 transition">
+            ‹
+          </button>
+          <div class="text-center flex-1">
+            <div class="flex items-center justify-center gap-1.5">
+              <span id="dayTitle" class="text-base font-extrabold text-slate-900">Day 1 · 12/11 (五)</span>
+              <span id="todayBadge" class="text-[10px] font-bold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">今日進度</span>
             </div>
+            <p id="daySubtitle" class="text-xs text-slate-500 mt-0.5">商務談判與核心基礎</p>
           </div>
-          <label class="relative inline-flex items-center cursor-pointer shrink-0">
-            <input type="checkbox" id="selfTestToggle" class="sr-only peer" onchange="toggleGlobalSelfTest(this.checked)">
-            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:shadow-sm after:transition-all peer-checked:bg-amber-500"></div>
-          </label>
+          <button onclick="changeDay(1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700 transition">
+            ›
+          </button>
         </div>
 
-        <!-- 詞彙類型篩選膠囊 -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" id="dailyCategoryPills">
-          <button onclick="setDailyCategory('ALL')" data-cat="ALL" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm shrink-0">全部單字</button>
-          <button onclick="setDailyCategory('正式商務')" data-cat="正式商務" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 shrink-0">正式商務</button>
-          <button onclick="setDailyCategory('易混淆字')" data-cat="易混淆字" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 shrink-0">易混淆單字</button>
-          <button onclick="setDailyCategory('片語動詞')" data-cat="片語動詞" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 shrink-0">片語動詞</button>
-          <button onclick="setDailyCategory('搭配詞')" data-cat="搭配詞" class="cat-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 shrink-0">搭配詞</button>
-        </div>
-
-        <!-- 今日單字列表容器 -->
-        <div id="dailyWordList" class="space-y-3"></div>
-      </section>
-
-      <!-- ==================== TAB 2: 晚上複習 (20:00 複習專區) ==================== -->
-      <section id="tab-evening" class="hidden space-y-3.5">
-        <!-- 晚間 8:00 複習進度卡 -->
-        <div class="bg-gradient-to-br from-amber-50 via-white to-orange-50/60 p-4 rounded-2xl border border-amber-200 shadow-sm">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-xs font-bold shadow-xs">🌙 20:00 晚間複習專區</span>
-              <span id="eveningDayBadge" class="text-xs text-slate-600 font-semibold">Day 1 批次</span>
-            </div>
-            <button onclick="triggerScheduleNotification()" class="text-[11px] font-semibold text-amber-700 hover:text-amber-800 underline">複習提醒</button>
-          </div>
-
-          <h2 class="text-base font-extrabold text-slate-900 mt-2.5">今晚複習進度檢核</h2>
-          <p class="text-xs text-slate-600 mt-0.5">每晚 8 點再次檢視今日這批單字，逐一標記「已學會」或「需複習」：</p>
-
-          <div class="mt-3 bg-white/80 p-3 rounded-xl border border-amber-200/70">
-            <div class="flex justify-between text-xs font-bold mb-1.5">
-              <span class="text-slate-700">今晚複習進度：<span id="eveningDoneCount" class="text-amber-600 text-sm">0</span> / <span id="eveningTotalCount">12</span> 字</span>
-              <span id="eveningPercent" class="text-amber-700">0%</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
-              <div id="eveningProgressBar" class="bg-gradient-to-r from-amber-500 to-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 晚間篩選頁籤 -->
-        <div class="grid grid-cols-3 gap-1.5 bg-slate-200/70 p-1 rounded-xl">
-          <button onclick="setEveningFilter('ALL')" id="evFilter-ALL" class="py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition">全部今日單字</button>
-          <button onclick="setEveningFilter('UNMARKED')" id="evFilter-UNMARKED" class="py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">尚未檢核</button>
-          <button onclick="setEveningFilter('REVIEW')" id="evFilter-REVIEW" class="py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">今晚需複習</button>
-        </div>
-
-        <!-- 晚間複習清單 -->
-        <div id="eveningWordList" class="space-y-3"></div>
-      </section>
-
-      <!-- ==================== TAB 3: 專注複習 (閃卡 + 間隔複習佇列) ==================== -->
-      <section id="tab-focus" class="hidden space-y-4">
-        <!-- 切換：3D 閃卡 vs 需複習清單 -->
-        <div class="grid grid-cols-2 gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
-          <button onclick="setFocusMode('flashcard')" id="focusBtn-flashcard" class="py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-xs transition">🗂️ 3D 記憶閃卡</button>
-          <button onclick="setFocusMode('reviewlist')" id="focusBtn-reviewlist" class="py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 transition">🔥 需複習佇列 (<span id="focusReviewBadge">0</span>)</button>
-        </div>
-
-        <!-- 閃卡範圍與錯題小測驗 -->
-        <div class="flex items-center gap-2">
-          <select id="flashcardSourceSelect" onchange="initFlashcards()" class="flex-1 bg-white text-slate-800 text-xs font-semibold px-3 py-2.5 rounded-xl border border-slate-200 shadow-xs focus:outline-none focus:border-amber-500">
-            <option value="REVIEW_ONLY">僅複習標記為「需複習」的單字</option>
-            <option value="CURRENT_DAY">複習當前 Day 全部單字</option>
-            <option value="ALL_UNLEARNED">間隔複習所有「未學會」單字</option>
+        <!-- 快速跳轉選單 -->
+        <div class="mt-2.5 flex items-center gap-2">
+          <select id="daySelector" onchange="selectDayFromDropdown(this.value)" class="flex-1 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:border-amber-500">
           </select>
-          <button onclick="startQuiz('review')" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs shrink-0 active:scale-95 transition">
-            ⚡ 錯題小測驗
+          <button onclick="startDailyQuiz()" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-sm transition shrink-0">
+            📝 今日小測驗
           </button>
         </div>
 
-        <!-- 3D 翻轉閃卡區 -->
-        <div id="flashcardContainer" class="space-y-4">
-          <div class="flex justify-between items-center text-xs text-slate-500 px-1">
-            <span>輕觸卡片翻面查看中文與例句</span>
-            <span id="flashcardCounter" class="font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">1 / 12</span>
+        <!-- 晚間 20:00 複習進度檢核條 -->
+        <div class="mt-2.5 pt-2.5 border-t border-slate-100">
+          <div class="flex items-center justify-between text-[11px] font-bold mb-1">
+            <span class="text-slate-600">🌙 本日單字完成度（20:00 晚間複習檢核）</span>
+            <span id="dailyReviewText" class="text-amber-600">0 / 12 已檢核</span>
           </div>
-
-          <div id="flashcardScene" class="perspective-1000 w-full h-[320px] cursor-pointer" onclick="flipFlashcard()">
-            <div id="flashcardInner" class="relative w-full h-full transform-style-3d">
-              <!-- 閃卡正面 (英文) -->
-              <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-slate-200/90 p-6 flex flex-col justify-between shadow-lg">
-                <div class="flex items-center justify-between">
-                  <span id="fcCategory" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">正式商務</span>
-                  <button onclick="event.stopPropagation(); speakCurrentFlashcard(this)" class="w-10 h-10 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200/80 flex items-center justify-center active:scale-90 transition" aria-label="發音">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-                  </button>
-                </div>
-
-                <div class="text-center my-auto">
-                  <h3 id="fcWord" class="text-3xl font-extrabold text-slate-900 tracking-tight">implement</h3>
-                  <div class="mt-2.5 flex items-center justify-center gap-2 text-sm">
-                    <span id="fcPos" class="text-amber-600 font-bold">verb</span>
-                    <span id="fcPhonetic" class="text-slate-400 font-mono">/ˈɪm.plə.ment/</span>
-                  </div>
-                </div>
-
-                <div class="text-center text-xs text-slate-400 flex items-center justify-center gap-1.5">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                  <span>點擊卡片翻轉</span>
-                </div>
-              </div>
-
-              <!-- 閃卡背面 (中文意思 + 商務例句) -->
-              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-b from-amber-50/60 to-white rounded-3xl border-2 border-amber-400/70 p-6 flex flex-col justify-between shadow-lg">
-                <div class="flex items-center justify-between border-b border-slate-200/80 pb-3">
-                  <div>
-                    <span id="fcBackWord" class="text-lg font-extrabold text-slate-900">implement</span>
-                    <span id="fcBackPos" class="text-xs font-bold text-amber-600 ml-1.5">verb</span>
-                  </div>
-                  <button onclick="event.stopPropagation(); speakCurrentFlashcard(this)" class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-amber-600 shadow-xs">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-                  </button>
-                </div>
-
-                <div class="my-auto space-y-3">
-                  <div>
-                    <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">中文核心意思</div>
-                    <div id="fcMeaning" class="text-xl font-extrabold text-slate-900 mt-0.5">實施；執行；貫徹</div>
-                  </div>
-                  <div class="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-xs">
-                    <div class="flex items-start justify-between gap-2">
-                      <p id="fcExample" class="text-sm text-slate-800 italic leading-relaxed flex-1">The company will implement the new policy next month.</p>
-                      <button onclick="event.stopPropagation(); speakCurrentFlashcardExample(this)" class="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-[11px] font-bold shrink-0 active:scale-95 transition">🔊 例句</button>
-                    </div>
-                    <p id="fcExampleZh" class="text-xs text-slate-500 mt-1.5">公司將於下個月實施這項新政策。</p>
-                  </div>
-                </div>
-
-                <div class="text-center text-[11px] text-slate-400">點選下方狀態按鈕可直接標記並切換下一張</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 閃卡底部控制按鈕 -->
-          <div class="grid grid-cols-4 gap-2">
-            <button onclick="prevFlashcard()" class="py-3 rounded-2xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shadow-xs active:scale-95 transition">
-              ← 上一張
-            </button>
-            <button onclick="markFlashcardStatus('review')" class="py-3 rounded-2xl bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold shadow-xs active:scale-95 transition">
-              ↻ 需複習
-            </button>
-            <button onclick="markFlashcardStatus('learned')" class="py-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold shadow-xs active:scale-95 transition">
-              ✓ 已學會
-            </button>
-            <button onclick="nextFlashcard()" class="py-3 rounded-2xl bg-white border border-slate-200 text-slate-700 text-xs font-bold shadow-xs active:scale-95 transition">
-              下一張 →
-            </button>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="dailyReviewBar" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
+      </div>
 
-        <!-- 需複習清單容器 -->
-        <div id="focusReviewListContainer" class="hidden space-y-3"></div>
-      </section>
+      <!-- 當日單字卡片列表 -->
+      <div id="todayWordList" class="space-y-3"></div>
+    </section>
 
-      <!-- ==================== TAB 4: 單字庫管理與匯入 ==================== -->
-      <section id="tab-bank" class="hidden space-y-3.5">
-        <!-- 搜尋框 -->
-        <div class="relative">
-          <input type="text" id="bankSearchInput" oninput="renderWordBank()" placeholder="搜尋英文單字、中文意思或例句..." class="w-full bg-white text-sm text-slate-900 placeholder-slate-400 pl-10 pr-4 py-3 rounded-2xl border border-slate-200 shadow-xs focus:outline-none focus:border-amber-500">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        </div>
-
-        <!-- 狀態篩選膠囊 -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          <button onclick="setBankStatusFilter('ALL')" data-bstatus="ALL" class="bstatus-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shrink-0">全部單字</button>
-          <button onclick="setBankStatusFilter('review')" data-bstatus="review" class="bstatus-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-amber-700 border border-slate-200 shrink-0">↻ 需複習</button>
-          <button onclick="setBankStatusFilter('learned')" data-bstatus="learned" class="bstatus-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-emerald-700 border border-slate-200 shrink-0">✓ 已學會</button>
-          <button onclick="setBankStatusFilter('unmarked')" data-bstatus="unmarked" class="bstatus-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0">未標記</button>
-        </div>
-
-        <!-- 匯入每日 50 新字卡片 (自動防重複) -->
-        <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-extrabold text-slate-900">📥 匯入每日新字（自動防重複）</div>
-            <p class="text-[11px] text-slate-500 mt-0.5">貼上每日 50 個新字清單，系統自動剔除重複單字並建立新 Day</p>
-          </div>
-          <button onclick="openImportModal()" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-xs shrink-0 active:scale-95 transition">
-            + 匯入新字
-          </button>
-        </div>
-
-        <!-- 字庫計數列 -->
-        <div class="flex justify-between items-center text-xs text-slate-500 px-1">
-          <span>目前字庫已收錄：<strong id="bankLoadedCount" class="text-slate-800">0</strong> / 2,650 字</span>
-          <span id="bankFilteredCount">顯示 0 筆</span>
-        </div>
-
-        <!-- 單字庫列表 -->
-        <div id="bankWordList" class="space-y-3"></div>
-      </section>
-
-    </main>
-
-    <!-- ==================== 底部 4 分頁導航列 ==================== -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 pt-2 bottom-nav-safe z-40 shadow-[0_-4px_16px_rgba(15,23,42,0.04)]">
-      <div class="grid grid-cols-4 gap-1">
-        <button onclick="switchTab('daily')" id="nav-daily" class="nav-btn flex flex-col items-center justify-center py-1 text-amber-600 transition">
-          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          <span class="text-[11px] font-bold">今日單字</span>
+    <!-- 分頁 2：專注複習（弱點清單 ＋ 3D 閃卡） -->
+    <section id="tabReview" class="hidden space-y-3">
+      <!-- 模式切換 -->
+      <div class="bg-white p-1.5 rounded-2xl card-shadow border border-slate-100 grid grid-cols-2 gap-1.5">
+        <button id="btnSubReviewList" onclick="setReviewSubMode('list')" class="py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition">
+          ↻ 需複習清單 (<span id="reviewTabCount">0</span>)
         </button>
-
-        <button onclick="switchTab('evening')" id="nav-evening" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-700 transition">
-          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-          <span class="text-[11px] font-medium">晚上複習</span>
-        </button>
-
-        <button onclick="switchTab('focus')" id="nav-focus" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-700 transition">
-          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-          <span class="text-[11px] font-medium">專注複習</span>
-        </button>
-
-        <button onclick="switchTab('bank')" id="nav-bank" class="nav-btn flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-700 transition">
-          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
-          <span class="text-[11px] font-medium">單字庫</span>
+        <button id="btnSubFlashcard" onclick="setReviewSubMode('flashcard')" class="py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:bg-slate-100 transition">
+          🗂️ 3D 記憶閃卡
         </button>
       </div>
-    </nav>
 
-    <!-- ==================== 彈窗 1：10 題多益小測驗 Modal ==================== -->
-    <div id="quizModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-      <div class="w-full max-w-[440px] bg-white rounded-3xl border border-slate-200 p-5 shadow-2xl flex flex-col max-h-[90vh]">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <!-- 子模式 A：需複習單字清單 -->
+      <div id="reviewListContainer" class="space-y-3"></div>
+
+      <!-- 子模式 B：3D 閃卡 -->
+      <div id="flashcardContainer" class="hidden space-y-3">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600 px-1">
+          <select id="flashcardScope" onchange="initFlashcards()" class="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-slate-700 font-bold">
+            <option value="review">範圍：僅「需複習」單字</option>
+            <option value="today">範圍：今日排程單字</option>
+            <option value="all">範圍：已學過全部單字</option>
+          </select>
+          <span id="flashcardCounter">0 / 0</span>
+        </div>
+
+        <div id="flashcardStage" class="perspective-1000 w-full h-80 cursor-pointer" onclick="flipFlashcard()">
+          <div id="flashcardInner" class="relative w-full h-full transform-style-3d">
+            <!-- 正面 -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl p-6 card-shadow border border-slate-200 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fcCategory" class="text-[11px] font-bold bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full">分類</span>
+                <button onclick="event.stopPropagation(); speakCurrentFlashcard('word', this)" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-700 flex items-center justify-center text-lg transition">
+                  🔊
+                </button>
+              </div>
+              <div class="text-center my-auto">
+                <h2 id="fcWord" class="text-3xl font-black text-slate-900 tracking-tight">word</h2>
+                <p id="fcPhonetic" class="text-sm text-slate-500 mt-1.5 font-mono">/wɜːrd/</p>
+                <span id="fcPos" class="inline-block mt-2 text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md">v.</span>
+              </div>
+              <p class="text-center text-xs text-slate-400 font-semibold">👆 點擊卡片翻面查看中文與例句</p>
+            </div>
+
+            <!-- 背面 -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white rounded-3xl p-6 card-shadow flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fcWordBack" class="text-base font-extrabold text-amber-400">word</span>
+                <button onclick="event.stopPropagation(); speakCurrentFlashcard('sentence', this)" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">
+                  🔊 朗讀例句
+                </button>
+              </div>
+              <div class="my-auto space-y-3">
+                <div>
+                  <div class="text-[11px] text-slate-400 font-bold">中文核心意思</div>
+                  <div id="fcMeaning" class="text-xl font-extrabold text-white mt-0.5">中文意思</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-3.5">
+                  <p id="fcSentence" class="text-sm text-slate-100 leading-relaxed italic">Example sentence.</p>
+                  <p id="fcTranslation" class="text-xs text-slate-300 mt-1.5">例句中文翻譯。</p>
+                </div>
+              </div>
+              <p class="text-center text-xs text-slate-400">👆 再次點擊翻回正面</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 閃卡底部控制按鈕 -->
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="prevFlashcard()" class="py-3 rounded-2xl bg-white border border-slate-200 font-bold text-xs text-slate-700 card-shadow">
+            ← 上一張
+          </button>
+          <button onclick="markFlashcardStatus('review')" class="py-3 rounded-2xl bg-amber-50 border border-amber-300 font-extrabold text-xs text-amber-700">
+            ↻ 標記需複習
+          </button>
+          <button onclick="markFlashcardStatus('mastered')" class="py-3 rounded-2xl bg-emerald-600 font-extrabold text-xs text-white shadow-sm">
+            ✓ 已學會下一張
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁 3：全字庫與進度管理 -->
+    <section id="tabLibrary" class="hidden space-y-3">
+      <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-100 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <input id="searchInput" type="text" oninput="renderLibrary()" placeholder="🔍 搜尋英文單字、中文意思或分類..." class="flex-1 text-xs bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-amber-500" />
+          <select id="libraryFilter" onchange="renderLibrary()" class="text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2.5 text-slate-700">
+            <option value="all">全部狀態</option>
+            <option value="mastered">✓ 已學會</option>
+            <option value="review">↻ 需複習</option>
+            <option value="unmarked">未標記</option>
+          </select>
+        </div>
+
+        <!-- 進度備份與還原 -->
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+          <span class="text-slate-500 font-semibold">本機進度備份：</span>
           <div class="flex items-center gap-2">
-            <span class="text-slate-900 font-extrabold text-sm">📝 多益實戰小測驗</span>
-            <span id="quizProgressText" class="text-xs font-bold text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">1 / 10</span>
+            <button onclick="exportProgress()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">
+              📤 匯出紀錄
+            </button>
+            <label class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 cursor-pointer">
+              📥 還原紀錄
+              <input type="file" accept=".json" onchange="importProgress(event)" class="hidden" />
+            </label>
           </div>
-          <button onclick="closeQuizModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center">✕</button>
-        </div>
-
-        <!-- 題目區 -->
-        <div id="quizQuestionArea" class="py-4 flex-1 overflow-y-auto space-y-4">
-          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-            <div class="flex items-center justify-between mb-1">
-              <span id="quizTypeBadge" class="text-[11px] text-amber-700 font-bold">商務詞義選擇</span>
-              <button onclick="speakQuizWord()" class="text-amber-700 hover:text-amber-800 text-xs font-semibold flex items-center gap-1 bg-white px-2.5 py-1 rounded-full border border-slate-200">
-                🔊 聆聽發音
-              </button>
-            </div>
-            <h3 id="quizPromptWord" class="text-2xl font-extrabold text-slate-900 mt-1">implement</h3>
-            <p id="quizPromptSub" class="text-xs text-slate-500 mt-1">請選出最符合此多益高頻字彙的中文釋義：</p>
-          </div>
-
-          <div id="quizOptionsList" class="space-y-2.5"></div>
-          <div id="quizExplanationBox" class="hidden bg-amber-50/80 border border-amber-200 rounded-xl p-3 text-xs text-slate-700"></div>
-        </div>
-
-        <!-- 測驗結果區 -->
-        <div id="quizResultArea" class="hidden py-6 text-center space-y-4">
-          <div class="w-20 h-20 rounded-full bg-amber-50 border-2 border-amber-500 mx-auto flex flex-col items-center justify-center shadow-sm">
-            <span id="quizFinalScore" class="text-2xl font-extrabold text-slate-900">80</span>
-            <span class="text-[10px] font-semibold text-slate-500">分</span>
-          </div>
-          <div>
-            <h3 class="text-lg font-extrabold text-slate-900" id="quizResultTitle">表現優異！穩步邁向 850 分</h3>
-            <p class="text-xs text-slate-500 mt-1" id="quizResultDesc">答錯的單字已自動幫你標記為「需複習」，方便今晚加強記憶。</p>
-          </div>
-          <button onclick="closeQuizModal()" class="w-full py-3 rounded-2xl bg-slate-900 text-white font-bold text-sm shadow-sm">
-            完成並返回學習
-          </button>
         </div>
       </div>
+
+      <div id="libraryCountInfo" class="text-xs font-bold text-slate-500 px-1">顯示 0 個單字</div>
+      <div id="libraryList" class="space-y-2.5"></div>
+    </section>
+
+  </main>
+
+  <!-- 底部導覽列 -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-[env(safe-area-inset-bottom)]">
+    <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
+      <button onclick="switchTab('today')" id="navToday" class="flex flex-col items-center justify-center gap-0.5 text-amber-600 font-extrabold">
+        <span class="text-lg leading-none">📖</span>
+        <span class="text-[11px]">今日單字</span>
+      </button>
+      <button onclick="switchTab('review')" id="navReview" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold">
+        <span class="text-lg leading-none">🗂️</span>
+        <span class="text-[11px]">專注複習</span>
+      </button>
+      <button onclick="switchTab('library')" id="navLibrary" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold">
+        <span class="text-lg leading-none">📚</span>
+        <span class="text-[11px]">完整字庫</span>
+      </button>
     </div>
+  </nav>
 
-    <!-- ==================== 彈窗 2：匯入每日新字 Modal ==================== -->
-    <div id="importModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-      <div class="w-full max-w-[440px] bg-white rounded-3xl border border-slate-200 p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 class="text-base font-extrabold text-slate-900">📥 匯入每日新字（自動防重複）</h3>
-          <button onclick="closeImportModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center">✕</button>
+  <!-- 個人排程設定彈窗 -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-900">⚙️ 個人化學習排程設定</h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 leading-relaxed">
+        所有設定與學習紀錄皆獨立儲存在您個人手機的瀏覽器中，不會與其他使用者互相干擾。
+      </p>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">多益目標分數</label>
+          <select id="cfgTargetScore" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-bold text-slate-800">
+            <option value="750">750 分（進階商務）</option>
+            <option value="800">800 分（高階商務）</option>
+            <option value="850" selected>850 分（金色證書標準）</option>
+            <option value="900">900 分（頂尖精通級）</option>
+          </select>
         </div>
-
-        <p class="text-xs text-slate-600 leading-relaxed">
-          貼上每天早上 7:30 取得的 50 個單字（支援 <code class="text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded font-mono">單字 | 詞性 | 中文 | 英文例句 | 中文翻譯</code> 或 JSON 格式），系統會自動比對字庫，剔除重複單字並建立新的一天！
-        </p>
-
-        <textarea id="importTextarea" rows="5" placeholder="例如：&#10;reimburse | verb | 報銷；償還 | The company will reimburse your travel expenses. | 公司將會報銷你的差旅費用。&#10;comply with | phr. v. | 遵守；依從 | All employees must comply with safety regulations. | 所有員工都必須遵守安全規定。" class="w-full bg-slate-50 text-xs text-slate-800 p-3 rounded-2xl border border-slate-200 focus:outline-none focus:border-amber-500"></textarea>
-
-        <div class="flex gap-2">
-          <button onclick="loadSampleBatch()" class="flex-1 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
-            ✨ 一鍵載入擴充包 (+10 字)
-          </button>
-          <button onclick="processImportWords()" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-            確認匯入字庫
-          </button>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">計畫開始日期 (Day 1)</label>
+            <input id="cfgStartDate" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-bold text-slate-800" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">預計考試日期</label>
+            <input id="cfgTargetDate" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 font-bold text-slate-800" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">每日新單字量（不重複線性派發）</label>
+          <select id="cfgDailyQuota" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 font-bold text-slate-800">
+            <option value="8">每日 8 字（超輕鬆步調）</option>
+            <option value="10">每日 10 字（穩健步調）</option>
+            <option value="12" selected>每日 12 字（推薦黃金步調）</option>
+            <option value="15">每日 15 字（積極步調）</option>
+            <option value="20">每日 20 字（衝刺步調）</option>
+            <option value="30">每日 30 字（密集特訓）</option>
+          </select>
         </div>
       </div>
-    </div>
-
-    <!-- ==================== 彈窗 3：多益目標與提醒設定 Modal ==================== -->
-    <div id="settingsModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-      <div class="w-full max-w-[440px] bg-white rounded-3xl border border-slate-200 p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 class="text-base font-extrabold text-slate-900">⚙️ 多益目標與學習設定</h3>
-          <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center">✕</button>
-        </div>
-
-        <div class="space-y-3">
-          <div>
-            <label class="text-xs font-semibold text-slate-600 block mb-1">目標多益分數</label>
-            <input type="number" id="settingTargetScore" value="850" min="500" max="990" step="5" class="w-full bg-slate-50 text-sm text-slate-900 font-bold px-3 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:outline-none">
-          </div>
-          <div>
-            <label class="text-xs font-semibold text-slate-600 block mb-1">預計多益考試日期</label>
-            <input type="date" id="settingExamDate" value="2027-04-22" class="w-full bg-slate-50 text-sm text-slate-900 px-3 py-2.5 rounded-xl border border-slate-200 focus:border-amber-500 focus:outline-none">
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-xs font-semibold text-slate-600 block mb-1">早上推播時間</label>
-              <input type="time" id="settingMorningTime" value="07:30" class="w-full bg-slate-50 text-sm text-slate-900 px-3 py-2 rounded-xl border border-slate-200">
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600 block mb-1">晚上複習時間</label>
-              <input type="time" id="settingEveningTime" value="20:00" class="w-full bg-slate-50 text-sm text-slate-900 px-3 py-2 rounded-xl border border-slate-200">
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-2 flex flex-col gap-2">
-          <button onclick="saveSettings()" class="w-full py-3 rounded-2xl bg-slate-900 text-white font-bold text-sm shadow-sm">
-            儲存目標設定
-          </button>
-          <button onclick="resetAllProgress()" class="w-full py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-semibold hover:bg-rose-100">
-            重置所有單字標記進度
-          </button>
-        </div>
+      <div class="flex items-center gap-2 pt-2">
+        <button onclick="resetDefaultSettings()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">
+          恢復預設 (12/11 起)
+        </button>
+        <button onclick="saveSettings()" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-xs">
+          儲存並重新計算排程
+        </button>
       </div>
     </div>
-
-    <!-- 輕量提示 Toast -->
-    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2 whitespace-nowrap">
-      <span id="toastIcon">✨</span>
-      <span id="toastMsg">已儲存進度</span>
-    </div>
-
   </div>
 
+  <!-- 每日小測驗彈窗 -->
+  <div id="quizModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <span id="quizProgressText" class="text-xs font-extrabold text-amber-600">第 1 / 10 題</span>
+        <button onclick="closeQuizModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+      <div id="quizBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- 外掛字庫載入區（上傳同資料夾即自動載入，未上傳的檔案會靜默略過不報錯） -->
+  <script>window.EXTRA_VOCAB_BATCHES = [];</script>
+  <script src="./vocab_batch_2.js"></script>
+  <script src="./vocab_batch_3.js"></script>
+  <script src="./vocab_batch_4.js"></script>
+  <script src="./vocab_batch_5.js"></script>
+
+  <!-- 主應用程式邏輯 -->
   <script>
-    // =========================================================================
-    // 1. 精選多益 850+ 高頻字庫 (涵蓋正式商務、易混淆字、片語動詞、搭配詞)
-    // =========================================================================
-    const INITIAL_VOCAB_DATA = [
-      // Day 1: 辦公室與行政 · 高頻商務用語
-      { id: 1, day: 1, word: 'prepare', pos: 'verb', phonetic: '/prɪˈper/', category: '正式商務', meaning: '準備；籌備', example: 'Prepare the documents for the meeting.', exampleZh: '為這場會議準備好文件。' },
-      { id: 2, day: 1, word: 'submit', pos: 'verb', phonetic: '/səbˈmɪt/', category: '正式商務', meaning: '提交；呈交', example: 'Submit the report by Friday.', exampleZh: '請在星期五前提交報告。' },
-      { id: 3, day: 1, word: 'implement', pos: 'verb', phonetic: '/ˈɪm.plə.ment/', category: '正式商務', meaning: '實施；執行；貫徹', example: 'The company will implement the new policy next month.', exampleZh: '公司將於下個月實施這項新政策。' },
-      { id: 4, day: 1, word: 'complimentary', pos: 'adj.', phonetic: '/ˌkɑːm.pləˈmen.t̬ɚ.i/', category: '易混淆字', meaning: '免費贈送的；讚美的（易混：complementary 互補的）', example: 'All conference attendees will receive a complimentary lunch.', exampleZh: '所有研討會參加者都將獲得免費午餐。' },
-      { id: 5, day: 1, word: 'abide by', pos: 'phr. v.', phonetic: '/əˈbaɪd baɪ/', category: '片語動詞', meaning: '遵守；遵循（規定、協議）', example: 'All staff members must abide by the company code of conduct.', exampleZh: '所有員工都必須遵守公司的行為準則。' },
-      { id: 6, day: 1, word: 'reach a consensus', pos: 'collocation', phonetic: '/riːtʃ ə kənˈsen.səs/', category: '搭配詞', meaning: '達成共識', example: 'The board members finally reached a consensus after hours of debate.', exampleZh: '董事會成員經過數小時的辯論後終於達成了共識。' },
-      { id: 7, day: 1, word: 'delegate', pos: 'verb', phonetic: '/ˈdel.ə.ɡeɪt/', category: '正式商務', meaning: '委派；授權（工作給下屬）', example: 'A good manager knows how to delegate tasks effectively.', exampleZh: '優秀的經理懂得如何有效地分配任務。' },
-      { id: 8, day: 1, word: 'stationary', pos: 'adj.', phonetic: '/ˈsteɪ.ʃə.ner.i/', category: '易混淆字', meaning: '靜止的；固定的（易混：stationery 文具）', example: 'Traffic remained stationary due to the road construction.', exampleZh: '由於道路施工，交通一直處於停滯狀態。' },
-      { id: 9, day: 1, word: 'call off', pos: 'phr. v.', phonetic: '/kɔːl ɔːf/', category: '片語動詞', meaning: '取消（會議、活動）', example: 'The executive board decided to call off the merger talks.', exampleZh: '執行董事會決定取消合併談判。' },
-      { id: 10, day: 1, word: 'meet the deadline', pos: 'collocation', phonetic: '/miːt ðə ˈded.laɪn/', category: '搭配詞', meaning: '如期完成；趕上截止期限', example: 'Our engineering team worked overtime to meet the project deadline.', exampleZh: '我們的工程團隊加班以趕上專案截止期限。' },
-      { id: 11, day: 1, word: 'streamline', pos: 'verb', phonetic: '/ˈstriːm.laɪn/', category: '正式商務', meaning: '精簡；使流程更有效率', example: 'We need to streamline our onboarding process for new hires.', exampleZh: '我們需要精簡新進員工的入職流程。' },
-      { id: 12, day: 1, word: 'adjacent', pos: 'adj.', phonetic: '/əˈdʒeɪ.sənt/', category: '正式商務', meaning: '鄰近的；毗連的（常搭配 to）', example: 'The new conference center is located adjacent to the main terminal.', exampleZh: '新的會議中心位於主航廈旁邊。' },
-
-      // Day 2: 商務談判與合約 · 易混淆字與搭配詞
-      { id: 13, day: 2, word: 'stipulate', pos: 'verb', phonetic: '/ˈstɪp.jə.leɪt/', category: '正式商務', meaning: '明文規定；約定', example: 'The contract stipulates that payment must be made within 30 days.', exampleZh: '合約明文規定必須在 30 天內付款。' },
-      { id: 14, day: 2, word: 'confidential', pos: 'adj.', phonetic: '/ˌkɑːn.fəˈden.ʃəl/', category: '易混淆字', meaning: '機密的；保密的（易混：confident 有信心的）', example: 'Please ensure all client financial records remain strictly confidential.', exampleZh: '請確保所有客戶的財務紀錄都嚴格保密。' },
-      { id: 15, day: 2, word: 'draw up', pos: 'phr. v.', phonetic: '/drɔː ʌp/', category: '片語動詞', meaning: '草擬；起草（合約、計畫）', example: 'Our legal department will draw up the partnership agreement.', exampleZh: '我們的法務部門將起草這份合夥協議。' },
-      { id: 16, day: 2, word: 'terminate a contract', pos: 'collocation', phonetic: '/ˈtɝː.mə.neɪt ə ˈkɑːn.trækt/', category: '搭配詞', meaning: '終止合約', example: 'Either party may terminate the contract with 60 days written notice.', exampleZh: '任何一方皆可在提前 60 天書面通知的情況下終止合約。' },
-      { id: 17, day: 2, word: 'unanimous', pos: 'adj.', phonetic: '/juːˈnæn.ə.məs/', category: '正式商務', meaning: '全體一致的；無異議的', example: 'The committee reached a unanimous decision to expand into Asia.', exampleZh: '委員會一致決定向亞洲市場擴張。' },
-      { id: 18, day: 2, word: 'prospective', pos: 'adj.', phonetic: '/prəˈspek.tɪv/', category: '易混淆字', meaning: '潛在的；預期的（易混：perspective 觀點）', example: 'We are hosting an open house for prospective investors next week.', exampleZh: '我們下週將為潛在投資者舉辦一場開放參觀日。' },
-      { id: 19, day: 2, word: 'back up', pos: 'phr. v.', phonetic: '/bæk ʌp/', category: '片語動詞', meaning: '支持；證實；備份（資料）', example: 'Always back up your proposal with concrete market data.', exampleZh: '務必用具體的市場數據來支持你的提案。' },
-      { id: 20, day: 2, word: 'in accordance with', pos: 'collocation', phonetic: '/ɪn əˈkɔːr.dəns wɪð/', category: '搭配詞', meaning: '依照；根據（法規、條款）', example: 'All refunds are processed in accordance with company policy.', exampleZh: '所有退款均依照公司政策進行處理。' },
-      { id: 21, day: 2, word: 'discrepancy', pos: 'noun', phonetic: '/dɪˈskrep.ən.si/', category: '正式商務', meaning: '差異；不一致（帳目或數據）', example: 'The auditor noticed a minor discrepancy in the quarterly budget.', exampleZh: '審計人員注意到季度預算中有一個微小的差異。' },
-      { id: 22, day: 2, word: 'liable', pos: 'adj.', phonetic: '/ˈlaɪ.ə.bəl/', category: '正式商務', meaning: '負有法律責任的（常搭配 for）', example: 'The shipping carrier is liable for any damage during transit.', exampleZh: '貨運承運商對運輸途中的任何損壞負有法律責任。' },
-
-      // Day 3: 財務、採購與供應鏈 · 片語動詞
-      { id: 23, day: 3, word: 'reimburse', pos: 'verb', phonetic: '/ˌriː.ɪmˈbɝːs/', category: '正式商務', meaning: '報銷；償還（費用）', example: 'The firm will reimburse employees for approved travel expenses.', exampleZh: '公司將為員工報銷經核准的差旅費用。' },
-      { id: 24, day: 3, word: 'phase out', pos: 'phr. v.', phonetic: '/feɪz aʊt/', category: '片語動詞', meaning: '逐步淘汰；分階段停止使用', example: 'The manufacturer plans to phase out older models by year-end.', exampleZh: '該製造商計畫在年底前逐步淘汰舊款型號。' },
-      { id: 25, day: 3, word: 'conduct an audit', pos: 'collocation', phonetic: '/kənˈdʌkt ən ˈɔː.dɪt/', category: '搭配詞', meaning: '進行審計；查帳', example: 'An external firm was hired to conduct an annual financial audit.', exampleZh: '公司聘請了一家外部機構進行年度財務審計。' },
-      { id: 26, day: 3, word: 'appraise', pos: 'verb', phonetic: '/əˈpreɪz/', category: '易混淆字', meaning: '評估；鑑價（易混：apprise 通知、告知）', example: 'Supervisors appraise employee performance twice a year.', exampleZh: '主管每年對員工的績效進行兩次評估。' },
-      { id: 27, day: 3, word: 'procurement', pos: 'noun', phonetic: '/prəˈkjʊr.mənt/', category: '正式商務', meaning: '採購；取得（物資或設備）', example: 'She oversees the global procurement of raw materials.', exampleZh: '她負責監督原材料的全球採購業務。' },
-      { id: 28, day: 3, word: 'account for', pos: 'phr. v.', phonetic: '/əˈkaʊnt fɔːr/', category: '片語動詞', meaning: '佔（比例）；解釋（原因）', example: 'Online sales now account for over 40 percent of our total revenue.', exampleZh: '線上銷售額目前佔我們總營收的 40% 以上。' },
-      { id: 29, day: 3, word: 'lucrative', pos: 'adj.', phonetic: '/ˈluː.krə.tɪv/', category: '正式商務', meaning: '利潤豐厚的；賺錢的', example: 'Securing the government contract proved to be a lucrative deal.', exampleZh: '取得這份政府合約被證明是一筆利潤豐厚的交易。' },
-      { id: 30, day: 3, word: 'incur expenses', pos: 'collocation', phonetic: '/ɪnˈkɝː ɪkˈspen.sɪz/', category: '搭配詞', meaning: '招致費用；產生開支', example: 'Any expenses incurred without prior approval will not be covered.', exampleZh: '任何未經事先核准而產生的費用將不予支付。' }
+    // ==========================================
+    // 1. 內建第 1 批精選多益 850+ 核心字庫（約 300 詞）
+    // 格式：單字|音標|詞性|中文意思|英文例句|中文翻譯|主題分類
+    // ==========================================
+    const RAW_VOCAB_LIST = [
+      "abundant|/əˈbʌndənt/|adj.|豐富的；充裕的|The region has abundant natural resources for renewable energy.|該地區擁有豐富的再生能源自然資源。|企業永續",
+      "accelerate|/əkˈseləreɪt/|v.|加速；促進|Cloud adoption has accelerated digital transformation across industries.|雲端採用加速了各產業的數位轉型。|科技轉型",
+      "accessible|/əkˈsesəbl/|adj.|易接近的；可取得的|All training manuals are accessible through the employee portal.|所有培訓手冊皆可透過員工入口網站取得。|行政資源",
+      "acclaim|/əˈkleɪm/|n./v.|讚譽；高度評價|The architect won international acclaim for the eco-friendly terminal.|這位建築師因設計環保航廈而贏得國際讚譽。|建築設計",
+      "accommodate|/əˈkɑːmədeɪt/|v.|容納；提供住宿；順應|The conference hall can accommodate up to 600 participants.|該會議廳最多可容納 600 名與會者。|場地接待",
+      "accomplish|/əˈkɑːmplɪʃ/|v.|完成；達成|The team accomplished all quarterly milestones ahead of schedule.|團隊提前達成了所有季度里程碑。|專案管理",
+      "accountable|/əˈkaʊntəbl/|adj.|負有責任的（搭配 for）|Department heads are accountable for staying within their budgets.|部門主管有責任將開支控制在預算之內。|公司治理",
+      "accumulate|/əˈkjuːmjəleɪt/|v.|累積；積聚|Employees can accumulate up to fifteen days of paid leave.|員工最多可累積十五天的帶薪休假。|人資福利",
+      "accurate|/ˈækjərət/|adj.|精確的；準確無誤的|Accurate inventory tracking prevents costly stockouts.|精確的庫存追蹤可避免代價高昂的缺貨。|供應鏈",
+      "acknowledge|/əkˈnɑːlɪdʒ/|v.|確認收到；承認；致謝|Please acknowledge receipt of this contract by signing below.|請在下方簽名以確認收到本合約。|合約書信",
+      "acquire|/əˈkwaɪər/|v.|收購；取得|The conglomerate plans to acquire a European logistics provider.|該集團計畫收購一家歐洲物流供應商。|併購策略",
+      "adequate|/ˈædɪkwət/|adj.|充足的；適當的|Ensure there is adequate lighting in all warehouse aisles.|請確保所有倉庫走道都有充足的照明。|工安管理",
+      "adhere|/ədˈhɪr/|v.|遵守；黏附（搭配 to）|All suppliers must strictly adhere to our code of conduct.|所有供應商都必須嚴格遵守我們的行為準則。|法規遵循",
+      "adjacent|/əˈdʒeɪsnt/|adj.|鄰近的；毗連的|The new research center is located adjacent to the main campus.|新研究中心位於主園區毗連的地段。|設施位置",
+      "adjourn|/əˈdʒɜːrn/|v.|休會；延期|The chairperson voted to adjourn the meeting until Thursday.|主席決定休會，延至週四繼續開會。|會議流程",
+      "adjust|/əˈdʒʌst/|v.|調整；適應|We must adjust our pricing strategy to reflect higher shipping costs.|我們必須調整定價策略以反映較高的運費。|定價策略",
+      "administer|/ədˈmɪnɪstər/|v.|管理；執行；發放|Human resources will administer the annual employee engagement survey.|人力資源部將負責執行年度員工敬業度調查。|人資行政",
+      "adopt|/əˈdɑːpt/|v.|採用；採納|Several factories have adopted automated quality inspection systems.|多家工廠已採用自動化品質檢測系統。|智慧製造",
+      "advocate|/ˈædvəkeɪt/|v./n.|提倡；擁護者|The committee advocates stricter emissions standards for heavy trucks.|該委員會提倡對重型卡車實施更嚴格的排放標準。|環保政策",
+      "affiliate|/əˈfɪlieɪt/|n./v.|附屬機構；分公司|Our Singapore affiliate coordinates sales across Southeast Asia.|我們的新加坡分公司負責協調東南亞的銷售業務。|跨國架構",
+      "affordable|/əˈfɔːrdəbl/|adj.|負擔得起的；平價的|The firm specializes in affordable accounting software for startups.|該公司專營適合新創企業的平價會計軟體。|產品定位",
+      "aggravate|/ˈæɡrəveɪt/|v.|使惡化；加劇|Port strikes could further aggravate global supply chain delays.|港口罷工可能會進一步加劇全球供應鏈的延誤。|風險管理",
+      "aggregate|/ˈæɡrɪɡət/|adj./n.|總計的；合計|Aggregate revenue for the first half rose by 14 percent.|上半年總營收成長了 14%。|財務報表",
+      "align|/əˈlaɪn/|v.|使一致；對齊|Quarterly team objectives should align with corporate strategy.|團隊季度目標應與企業策略保持一致。|策略規劃",
+      "alleviate|/əˈliːvieɪt/|v.|減輕；緩和|Hiring temporary staff helped alleviate the peak-season workload.|聘用臨時人員有助於減輕旺季的工作負擔。|人力調度",
+      "allocate|/ˈæləkeɪt/|v.|分配；撥出（資金/資源）|Management allocated additional funds for cybersecurity upgrades.|管理層撥出了額外資金用於網路安全升級。|預算編列",
+      "allowance|/əˈlaʊəns/|n.|津貼；補貼；容許量|Expatriate employees receive a monthly housing allowance.|外派員工每月可領取住房津貼。|薪酬福利",
+      "alter|/ˈɔːltər/|v.|改變；修改|Any attempt to alter the agreement requires written approval.|任何修改協議的行為都需要獲得書面批准。|法務條款",
+      "alternative|/ɔːlˈtɜːrnətɪv/|n./adj.|替代方案；另一種選擇的|Video conferencing provides a convenient alternative to business travel.|視訊會議為商務差旅提供了便利的替代方案。|數位辦公",
+      "amend|/əˈmend/|v.|修訂；修正（法案/合約）|Both parties agreed to amend the delivery schedule in Annex A.|雙方同意修訂附錄 A 中的交貨時程表。|合約修訂",
+      "ample|/ˈæmpl/|adj.|充足的；寬敞的|Please allow ample time for customs clearance at the airport.|請在機場預留充足的時間辦理海關通關。|商務差旅",
+      "anticipate|/ænˈtɪsɪpeɪt/|v.|預期；預料|Analysts anticipate strong demand for electric vehicles next year.|分析師預期明年電動車將有強勁需求。|市場預測",
+      "apparent|/əˈpærənt/|adj.|明顯的；顯而易見的|It soon became apparent that the warehouse needed expansion.|很快就明顯看出倉庫需要進行擴建。|營運評估",
+      "applicant|/ˈæplɪkənt/|n.|申請人；求職者|Every applicant must submit two professional references.|每位求職者都必須提交兩位專業推薦人的資料。|人才招募",
+      "appoint|/əˈpɔɪnt/|v.|任命；指派|The board appointed Ms. Lin as the new Chief Financial Officer.|董事會任命林女士為新任財務長。|高層任免",
+      "appraisal|/əˈpreɪzl/|n.|評估；績效考核；估價|Annual salary reviews are tied to employee performance appraisals.|年度薪資審查與員工績效考核掛鉤。|績效管理",
+      "appreciate|/əˈpriːʃieɪt/|v.|感激；賞識；增值|We sincerely appreciate your patience during the system maintenance.|我們誠摯感謝您在系統維護期間的耐心等候。|客戶溝通",
+      "appropriate|/əˈproʊpriət/|adj.|適當的；合宜的|Ensure all marketing materials use appropriate brand colors.|請確保所有行銷素材都使用合宜的品牌標準色。|品牌規範",
+      "approve|/əˈpruːv/|v.|核准；批准|The committee approved the proposal to build a solar farm.|委員會核准了興建太陽能發電場的提案。|專案審批",
+      "arbitration|/ˌɑːrbɪˈtreɪʃn/|n.|仲裁|Commercial disputes will be settled through binding arbitration.|商業爭議將透過具約束力的仲裁來解決。|爭議解決",
+      "archive|/ˈɑːrkaɪv/|n./v.|檔案館；存檔|Tax invoices must be archived for at least seven years.|稅務發票必須存檔保存至少七年。|財稅合規",
+      "arise|/əˈraɪz/|v.|發生；出現|Should any complications arise, notify the project manager immediately.|若發生任何複雜狀況，請立即通知專案經理。|危機通報",
+      "assemble|/əˈsembl/|v.|組裝；集合|Technicians assemble precision medical devices in a cleanroom.|技術人員在無塵室內組裝精密醫療器材。|精密製造",
+      "assess|/əˈses/|v.|評估；評定|Consultants were hired to assess the environmental impact of the plant.|聘請了顧問來評估該工廠的環境影響。|環評作業",
+      "asset|/ˈæset/|n.|資產；優勢|Strong client relationships are our firm's greatest asset.|穩固的客戶關係是我們公司最大的資產。|企業價值",
+      "assign|/əˈsaɪn/|v.|指派；分配|Each new intern is assigned a senior mentor for guidance.|每位新實習生都會被指派一位資深導師進行指導。|新人培育",
+      "assume|/əˈsuːm/|v.|假設；承擔（責任）|Mr. Chen will assume leadership of the Asia-Pacific division next month.|陳先生將於下個月起執掌亞太部門。|職務交接",
+      "attain|/əˈteɪn/|v.|達到；獲得|Our manufacturing site attained ISO 14001 environmental certification.|我們的製造廠區獲得了 ISO 14001 環境管理認證。|國際認證",
+      "attribute|/əˈtrɪbjuːt/|v./n.|歸因於（to）；特質|The sales surge is attributed to our targeted online campaign.|銷售額激增歸因於我們精準的線上行銷活動。|行銷歸因",
+      "audit|/ˈɔːdɪt/|n./v.|審計；查帳|An independent firm conducts our annual financial and safety audits.|一家獨立機構負責執行我們的年度財務與安全審計。|稽核治理",
+      "authorize|/ˈɔːθəraɪz/|v.|授權；批准|Only vice presidents are authorized to approve international travel.|只有副總裁有權核准國際商務差旅。|核決權限",
+      "availability|/əˌveɪləˈbɪləti/|n.|可用性；空房情況|Please let us know your availability for an interview next week.|請告知我們您下週方便參加面試的時間。|招募邀約",
+      "bargain|/ˈbɑːrɡən/|n./v.|便宜貨；議價；談判|Purchasing equipment directly from the manufacturer is a great bargain.|直接向製造商採購設備非常划算。|採購議價",
+      "benchmark|/ˈbentʃmɑːrk/|n./v.|基準；標竿|We use industry benchmarks to evaluate our energy efficiency.|我們使用產業標竿來評估我們的能源效率。|永續指標",
+      "beneficial|/ˌbenɪˈfɪʃl/|adj.|有益的；有利的|The joint venture proved highly beneficial to both companies.|這家合資企業被證明對兩家公司都極為有利。|商業合作",
+      "bid|/bɪd/|n./v.|投標；出價|Five construction companies submitted bids for the new subway line.|五家營造公司為這條新地鐵線提交了投標書。|工程招標",
+      "bind|/baɪnd/|v.|約束；裝訂|The non-disclosure agreement is legally binding for five years.|該保密協議在五年內具有法律約束力。|保密條款",
+      "blueprint|/ˈbluːprɪnt/|n.|藍圖；詳細計畫|Engineers reviewed the structural blueprint before pouring concrete.|工程師在澆灌混凝土前審閱了結構設計藍圖。|工程施工",
+      "boost|/buːst/|v./n.|提升；促進|Offering free shipping helped boost average order values.|提供免運費有助於提升平均訂單金額。|電商策略",
+      "bottleneck|/ˈbɑːtlnek/|n.|瓶頸；阻礙|Outdated approval workflows created a bottleneck in procurement.|過時的審批流程在採購環節造成了瓶頸。|流程再造",
+      "breach|/briːtʃ/|n./v.|違反；違約；漏洞|Unauthorized sharing of customer data constitutes a serious breach.|未經授權分享客戶資料構成嚴重的違約行為。|資訊安全",
+      "breakthrough|/ˈbreɪkθruː/|n.|重大突破|Researchers achieved a breakthrough in solid-state battery technology.|研究人員在固態電池技術上取得了重大突破。|研發創新",
+      "budget|/ˈbʌdʒɪt/|n./v.|預算；編列預算|The marketing department stayed well within its annual budget.|行銷部門將開支妥善控制在年度預算之內。|財務控管",
+      "bulk|/bʌlk/|n./adj.|大批；散裝|Buying raw materials in bulk lowers unit production costs.|大宗採購原物料可降低單位生產成本。|大宗採購",
+      "campaign|/kæmˈpeɪn/|n.|活動；促銷戰役|The global advertising campaign launched simultaneously in ten countries.|這場全球廣告活動在十個國家同步啟動。|全球行銷",
+      "candidate|/ˈkændɪdət/|n.|候選人；求職者|All shortlisted candidates will be invited for a final panel interview.|所有入圍的求職者都將受邀參加最終小組面試。|招募流程",
+      "capacity|/kəˈpæsəti/|n.|容量；產能；職位|The new solar plant has a generating capacity of 50 megawatts.|這座新太陽能電廠的發電容量為 50 百萬瓦。|能源設施",
+      "cater|/ˈkeɪtər/|v.|提供餐飲服務；迎合（to）|The conference hotel caters to international business travelers.|這家會議飯店專為國際商務旅客提供服務。|商務旅宿",
+      "cautious|/ˈkɔːʃəs/|adj.|謹慎的；小心的|Executives remain cautious about expanding amid high interest rates.|在高利率環境下，高階主管對擴張仍持謹慎態度。|投資評估",
+      "cease|/siːs/|v.|停止；終止|The legacy software will cease receiving security updates in December.|該舊版軟體將於十二月停止接收安全性更新。|資訊公告",
+      "certify|/ˈsɜːrtɪfaɪ/|v.|證明；頒發證書給|Every batch of safety shoes is certified to meet national standards.|每批安全鞋均經過認證，符合國家標準。|工安採購",
+      "chronological|/ˌkrɑːnəˈlɑːdʒɪkl/|adj.|按時間順序的|Organize your employment history in reverse chronological order.|請按時間倒序排列您的工作經歷。|履歷規範",
+      "circulate|/ˈsɜːrkjəleɪt/|v.|傳閱；流通|Please circulate the draft minutes before Friday's board meeting.|請在週五董事會前傳閱會議紀錄草稿。|議事行政",
+      "clarify|/ˈklærəfaɪ/|v.|澄清；闡明|Could you clarify whether installation fees are included in the quote?|您能否澄清報價單中是否包含安裝費用？|採購詢價",
+      "clientele|/ˌklaɪənˈtel/|n.|（總稱）客戶群|Our wealth management division serves a global clientele.|我們的財富管理部門服務全球客戶群。|金融服務",
+      "collaborate|/kəˈlæbəreɪt/|v.|合作；協作（搭配 with）|Designers collaborated closely with engineers to refine the prototype.|設計師與工程師密切合作以改進原型機。|跨部門協作",
+      "collateral|/kəˈlætərəl/|n.|抵押品；擔保品|Commercial real estate was pledged as collateral for the credit line.|商業不動產被質押作為該信用額度的擔保品。|企業授信",
+      "commence|/kəˈmens/|v.|開始；著手（正式用語）|The annual shareholders' meeting will commence promptly at 9:00 AM.|年度股東大會將於上午九點準時開始。|股東會務",
+      "commission|/kəˈmɪʃn/|n./v.|佣金；委員會；委託|Real estate agents earn a commission upon closing a property sale.|房地產經紀人在完成房產交易後賺取佣金。|業務制度",
+      "commit|/kəˈmɪt/|v.|承諾；投入（搭配 to）|The corporation committed to sourcing 100 percent renewable electricity.|該企業承諾採購 100% 再生電力。|永續承諾",
+      "commodity|/kəˈmɑːdəti/|n.|商品；大宗物資|Copper and lithium are essential commodities for battery manufacturing.|銅和鋰是電池製造不可或缺的大宗物資。|原物料",
+      "compatible|/kəmˈpætəbl/|adj.|相容的；協調的|Verify that the charging cable is compatible with your device.|請確認充電線與您的裝置相容。|產品規格",
+      "compensate|/ˈkɑːmpenseɪt/|v.|賠償；補償（搭配 for）|The vendor compensated us for the defective batch of components.|供應商針對那批瑕疵零組件向我們進行了賠償。|品質索賠",
+      "competent|/ˈkɑːmpɪtənt/|adj.|有能力的；勝任的|We need a competent bilingual coordinator to manage overseas accounts.|我們需要一位能勝任的雙語協調員來管理海外客戶。|人才招募",
+      "compile|/kəmˈpaɪl/|v.|彙編；編纂；蒐集|Analysts compiled regional sales figures into a single dashboard.|分析師將各區域銷售數據彙整成單一儀表板。|商業智慧",
+      "compliance|/kəmˈplaɪəns/|n.|合規；遵守（法規）|Strict compliance with chemical storage rules prevents workplace hazards.|嚴格遵守化學品儲存規定可預防職場危害。|環安衛合規",
+      "complimentary|/ˌkɑːmplɪˈmentri/|adj.|免費贈送的；讚美的|Conference attendees receive complimentary Wi-Fi and refreshments.|會議與會者享有免費無線網路與茶點。|會議福利",
+      "component|/kəmˈpoʊnənt/|n.|零組件；構成要素|Each turbine consists of over two thousand precision components.|每台渦輪機由超過兩千個精密零組件組成。|設備構造",
+      "comprehensive|/ˌkɑːmprɪˈhensɪv/|adj.|全面的；詳盡的|The manual offers a comprehensive overview of emergency procedures.|這本手冊提供了緊急應變程序的全面概覽。|應變指南",
+      "compromise|/ˈkɑːmprəmaɪz/|n./v.|妥協；折衷；危害|Never compromise worker safety to meet a production deadline.|絕不為了趕上生產期限而犧牲勞工安全。|安全文化",
+      "compulsory|/kəmˈpʌlsəri/|adj.|強制的；義務的|Annual safety refresher courses are compulsory for all plant staff.|年度安全複訓課程對所有廠區員工都是強制性的。|教育訓練",
+      "concede|/kənˈsiːd/|v.|承認；讓步|The carrier conceded that the delay was caused by a scheduling error.|承運商承認延誤是由於排程錯誤造成的。|物流客訴",
+      "concise|/kənˈsaɪs/|adj.|簡潔明瞭的|Keep business emails concise so busy executives can read them quickly.|保持商務電子郵件簡潔明瞭，以便忙碌的高階主管快速閱讀。|商務寫作",
+      "concurrently|/kənˈkɜːrəntli/|adv.|同時地|Software testing and user manual translation will run concurrently.|軟體測試與使用手冊翻譯將同時進行。|專案排程",
+      "conduct|/kənˈdʌkt/|v./n.|進行；執行；行為|Engineers conduct daily inspections of pressure vessels.|工程師每天對壓力容器進行檢查。|設備檢點",
+      "confer|/kənˈfɜːr/|v.|商議；授予（搭配 with）|The project lead conferred with legal counsel before issuing the notice.|專案負責人在發布通知前與法務顧問進行了商議。|法務諮詢",
+      "conform|/kənˈfɔːrm/|v.|符合；遵從（搭配 to/with）|All safety helmets must conform to national impact standards.|所有安全帽都必須符合國家耐衝擊標準。|防護具標準",
+      "consecutive|/kənˈsekjətɪv/|adj.|連續的|The plant achieved zero accidents for 500 consecutive days.|該廠區已連續 500 天實現零事故紀錄。|工安里程碑",
+      "consensus|/kənˈsensəs/|n.|共識；一致意見|Board members reached a consensus on the dividend payout ratio.|董事會成員就股息發放比率達成了共識。|董事會決議",
+      "consent|/kənˈsent/|n./v.|同意；許可|Recording calls without the client's consent is strictly prohibited.|未經客戶同意嚴禁錄音。|法規倫理",
+      "conserve|/kənˈsɜːrv/|v.|節約；保存|Automated sensors turn off lights in empty rooms to conserve power.|自動感測器會關閉無人房間的燈光以節約電力。|節能減碳",
+      "consistent|/kənˈsɪstənt/|adj.|一致的；穩定的|Consistent quality control builds lasting trust with global buyers.|一致的品質管制能與全球買家建立長久的信任。|品質保證",
+      "consolidate|/kənˈsɑːlɪdeɪt/|v.|合併；鞏固|The firm consolidated its regional offices into a single headquarters.|該公司將區域辦事處合併為單一總部。|組織整合",
+      "constitute|/ˈkɑːnstɪtuːt/|v.|構成；組成|Recurring subscriptions now constitute 60 percent of company revenue.|定期訂閱目前已佔公司總營收的 60%。|商業模式",
+      "constraint|/kənˈstreɪnt/|n.|限制；約束|Time constraints prevented us from testing additional prototypes.|時間限制使我們無法測試更多的原型機。|研發進度",
+      "contaminate|/kənˈtæmɪneɪt/|v.|污染；弄髒|Faulty seals could allow lubricants to contaminate the product.|故障的密封件可能會讓潤滑油污染產品。|製程品管",
+      "contingent|/kənˈtɪndʒənt/|adj.|視…而定的（搭配 on/upon）|Final contract signing is contingent upon environmental permit approval.|最終合約簽署視環保許可證是否核准而定。|專案前提",
+      "contribute|/kənˈtrɪbjuːt/|v.|貢獻；捐助；投稿（搭配 to）|Process optimizations contributed significantly to lower operating costs.|製程優化對降低營運成本做出了重大貢獻。|營運績效",
+      "controversial|/ˌkɑːntrəˈvɜːrʃl/|adj.|有爭議的|The proposed congestion toll proved highly controversial among commuters.|擬議的擁堵費在通勤族之間引發了高度爭議。|交通政策",
+      "conventional|/kənˈvenʃənl/|adj.|傳統的；常規的|Solar panels are becoming cheaper than conventional fossil fuels.|太陽能板正變得比傳統化石燃料更便宜。|能源轉型",
+      "convert|/kənˈvɜːrt/|v.|轉換；改建|The historic warehouse was converted into a modern co-working space.|這座歷史悠久的倉庫被改建為現代化的共同工作空間。|空間活化",
+      "convey|/kənˈveɪ/|v.|傳達；運送|Please convey our gratitude to the entire engineering support team.|請向全體工程支援團隊轉達我們的謝意。|商務致意",
+      "coordinate|/koʊˈɔːrdɪneɪt/|v.|協調；統籌|Logistics managers coordinate shipments across air, sea, and rail.|物流經理協調空運、海運與鐵路的貨物運輸。|多式聯運",
+      "correspond|/ˌkɔːrəˈspɑːnd/|v.|通信；符合；相對應（搭配 with/to）|Ensure the serial numbers on the box correspond to the packing list.|請確保箱子上的序號與裝箱單相符。|出貨核對",
+      "cost-effective|/ˌkɔːst ɪˈfektɪv/|adj.|具成本效益的；划算的|Preventive maintenance is far more cost-effective than emergency repairs.|預防性維護比緊急搶修更具成本效益。|設備管理",
+      "counterpart|/ˈkaʊntərpɑːrt/|n.|職位相當的人；對應方|Our procurement director met with his German counterpart in Frankfurt.|我們的採購總監在法蘭克福與德方對應高層會面。|國際商務",
+      "courteous|/ˈkɜːrtiəs/|adj.|有禮貌的；謙恭的|Prompt and courteous replies improve customer retention rates.|迅速且有禮貌的回覆能提高顧客留存率。|客服準則",
+      "credentials|/krəˈdenʃlz/|n.|資歷；證件；憑證|Auditors verified the safety inspector's professional credentials.|稽核人員核實了該安全檢查員的專業證照資歷。|資格查核",
+      "criterion|/kraɪˈtɪriən/|n.|標準；準則（複數 criteria）|Environmental sustainability is a key criterion in vendor selection.|環境永續性是供應商評選中的一項關鍵準則。|綠色採購",
+      "crucial|/ˈkruːʃl/|adj.|至關重要的；關鍵性的|Clear communication is crucial when managing cross-border teams.|管理跨國團隊時，清晰的溝通至關重要。|跨國管理",
+      "culminate|/ˈkʌlmɪneɪt/|v.|達到高潮；以…告終（搭配 in）|Years of collaboration culminated in a breakthrough clean-tech patent.|多年的合作最終以一項突破性的清潔技術專利告終。|研發成果",
+      "curb|/kɜːrb/|v./n.|抑制；控制|New energy management software helped curb peak electricity usage.|新的能源管理軟體協助抑制了尖峰用電量。|電力管理",
+      "currency|/ˈkɜːrənsi/|n.|貨幣；流通|Multinational firms hedge against foreign currency fluctuations.|跨國企業針對外幣匯率波動進行避險。|財務避險",
+      "customary|/ˈkʌstəmeri/|adj.|習慣上的；慣例的|It is customary to confirm hotel bookings 48 hours prior to arrival.|在抵達前 48 小時確認飯店預訂是慣例。|差旅慣例",
+      "customize|/ˈkʌstəmaɪz/|v.|客製化；訂製|We customize safety training modules for specific factory roles.|我們針對特定的工廠職務客製化安全培訓模組。|客製培訓",
+      "deadline|/ˈdedlaɪn/|n.|截止期限|All grant applications must be submitted before the Friday deadline.|所有補助金申請都必須在週五截止期限前提交。|申請時程",
+      "decline|/dɪˈklaɪn/|v./n.|下降；婉拒|The supplier declined our request for an extended payment period.|供應商婉拒了我們延長付款期限的要求。|帳期協商",
+      "dedicate|/ˈdedɪkeɪt/|v.|奉獻；致力於（搭配 to）|The company dedicated 15 percent of annual profits to R&D.|該公司將年度利潤的 15% 投入研發。|研發預算",
+      "deduct|/dɪˈdʌkt/|v.|扣除；減去|Any damaged items will be deducted from the final invoice total.|任何損壞品項將從最終發票總額中扣除。|帳務扣款",
+      "default|/dɪˈfɔːlt/|n./v.|違約；拖欠；預設值|The contract specifies penalties if either party defaults on its duties.|合約明定了若任何一方未履行義務時的罰則。|違約條款",
+      "defect|/ˈdiːfekt/|n.|瑕疵；缺陷|Optical sensors detect microscopic defects on semiconductor wafers.|光學感測器可檢測半導體晶圓上的微米級瑕疵。|良率控制",
+      "defer|/dɪˈfɜːr/|v.|延期；推遲|Management decided to defer non-essential hiring until next quarter.|管理層決定將非必要的人員招募推遲至下一季。|人力控管",
+      "deficiency|/dɪˈfɪʃnsi/|n.|缺乏；不足|The safety audit identified a minor deficiency in emergency signage.|安全稽核發現緊急標示存在輕微不足之處。|稽核缺失",
+      "deficit|/ˈdefɪsɪt/|n.|赤字；虧損|Strong export growth helped narrow the country's trade deficit.|強勁的出口成長有助於縮小該國的貿易逆差。|總體經濟",
+      "delegate|/ˈdelɪɡeɪt/|v./n.|委派（權力/任務）；代表|Delegates from over forty nations attended the climate summit.|來自四十多個國家的代表出席了氣候高峰會。|國際會議",
+      "deliberate|/dɪˈlɪbərət/|adj.|故意的；審慎的|Taking deliberate steps to reduce waste lowered disposal fees.|採取審慎步驟減少廢棄物降低了處理費用。|廢棄物減量",
+      "deliverable|/dɪˈlɪvərəbl/|n.|可交付成果|The consultant outlined all key deliverables in the project charter.|顧問在專案章程中概述了所有關鍵可交付成果。|顧問專案",
+      "demonstrate|/ˈdemənstreɪt/|v.|示範；證明|Field trials demonstrated the durability of the new protective coating.|現場試驗證明了新型保護塗層的耐用性。|材料測試",
+      "deplete|/dɪˈpliːt/|v.|耗盡；使枯竭|Overfishing has severely depleted marine stocks in the region.|過度捕撈已嚴重耗盡該地區的海洋資源。|生態永續",
+      "deposit|/dɪˈpɑːzɪt/|n./v.|訂金；存款；存入|Your security deposit will be refunded upon inspection of the apartment.|公寓檢查完畢後將退還您的押金。|租賃押金",
+      "depreciate|/dɪˈpriːʃieɪt/|v.|貶值；折舊|Manufacturing equipment depreciates over its useful life.|製造設備在其使用壽命期間會逐步折舊。|資產折舊",
+      "derive|/dɪˈraɪv/|v.|獲得；源自（搭配 from）|Bioplastics are derived from renewable plant-based feedstocks.|生物塑膠源自可再生的植物性原料。|綠色材料",
+      "designate|/ˈdezɪɡneɪt/|v.|指定；指派|Yellow lines designate pedestrian walkways inside the warehouse.|黃線標示出倉庫內的行人通道。|廠區動線",
+      "deteriorate|/dɪˈtɪriəreɪt/|v.|惡化；變壞|High humidity can cause unsealed chemicals to deteriorate rapidly.|高濕度會導致未開封的化學品迅速變質。|倉儲環境",
+      "detrimental|/ˌdetrɪˈmentl/|adj.|有害的；不利的（搭配 to）|Prolonged exposure to loud noise is detrimental to hearing.|長期暴露在高噪音環境中對聽力有害。|職業衛生",
+      "devise|/dɪˈvaɪz/|v.|設計；想出（計畫/方法）|The logistics team devised a route that cut delivery times by 20 percent.|物流團隊設計了一條將交貨時間縮短 20% 的路線。|路線優化",
+      "diagnose|/ˌdaɪəɡˈnoʊs/|v.|診斷；找出原因|Vibration analysis helps diagnose bearing wear before failure occurs.|振動分析有助於在故障發生前診斷出軸承磨損。|預知保養",
+      "diligent|/ˈdɪlɪdʒənt/|adj.|勤勉的；一絲不苟的|Diligent compliance checks keep our facilities audit-ready year-round.|一絲不苟的合規檢查使我們的廠區全年保持隨時可受稽核的狀態。|日常管理",
+      "diminish|/dɪˈmɪnɪʃ/|v.|減少；削弱|Battery capacity gradually diminishes after thousands of charge cycles.|經過數千次充電循環後，電池容量會逐漸衰減。|電池特性",
+      "disburse|/dɪsˈbɜːrs/|v.|支付；撥出（款項）|The foundation disburses innovation grants twice a year.|該基金會每年撥發兩次創新補助金。|補助撥款",
+      "disclose|/dɪsˈkloʊz/|v.|揭露；公開|Listed companies must disclose material risks in their annual reports.|上市公司必須在年報中揭露重大風險。|資訊揭露",
+      "discrepancy|/dɪsˈkrepənsi/|n.|差異；不符|Please report any discrepancy between the purchase order and delivery note.|若採購訂單與送貨單之間有任何不符，請立即回報。|收貨驗收",
+      "discretion|/dɪˈskreʃn/|n.|審慎；自行決定權|Handle sensitive personnel matters with the utmost discretion.|處理敏感的人事事務時請務必極度審慎保密。|人資倫理",
+      "dispatch|/dɪˈspætʃ/|v./n.|派遣；發送|Orders placed before 2:00 PM are dispatched the same business day.|下午兩點前下的訂單將於同一個工作日發貨。|快速出貨",
+      "disrupt|/dɪsˈrʌpt/|v.|中斷；擾亂|Power outages disrupted assembly operations for nearly four hours.|停電擾亂了組裝作業近四個小時。|營運中斷",
+      "distinguish|/dɪˈstɪŋɡwɪʃ/|v.|區分；辨別|Color-coded labels help workers distinguish hazardous from non-hazardous waste.|顏色編碼標籤有助於員工區分有害與無害廢棄物。|廢棄物分類",
+      "diversify|/daɪˈvɜːrsɪfaɪ/|v.|使多樣化；多元化經營|Manufacturers are diversifying their supply chains across multiple countries.|製造商正將其供應鏈多元化布局於多個國家。|供應鏈策略",
+      "dividend|/ˈdɪvɪdend/|n.|股息；紅利|The board approved a 5 percent increase in the annual cash dividend.|董事會批准將年度現金股息提高 5%。|股利政策",
+      "dominant|/ˈdɑːmɪnənt/|adj.|占主導地位的；顯著的|The firm remains the dominant supplier of industrial automation sensors.|該公司仍是工業自動化感測器的主導供應商。|市場地位",
+      "drastic|/ˈdræstɪk/|adj.|激烈的；大刀闊斧的|Drastic reductions in water usage were achieved through closed-loop recycling.|透過閉環回收系統，實現了用水量的大幅削減。|水資源管理",
+      "drawback|/ˈdrɔːbæk/|n.|缺點；不利條件|High upfront installation cost is the main drawback of geothermal heating.|高昂的前期安裝成本是地熱供暖的主要缺點。|技術評估",
+      "durable|/ˈdʊrəbl/|adj.|耐用的；持久的|Protective footwear must feature durable, slip-resistant soles.|安全鞋必須配備耐用且防滑的鞋底。|安全鞋規格"
     ];
 
-    const EXTRA_SAMPLE_BATCH = [
-      { word: 'subsidiary', pos: 'noun', phonetic: '/səbˈsɪd.i.er.i/', category: '正式商務', meaning: '子公司；附屬機構', example: 'The Japanese electronics giant opened a new subsidiary in Berlin.', exampleZh: '這家日本電子巨頭在柏林開設了一家新的子公司。' },
-      { word: 'tentative', pos: 'adj.', phonetic: '/ˈten.tə.tɪv/', category: '正式商務', meaning: '暫定的；試驗性的', example: 'We have set a tentative date for the product launch.', exampleZh: '我們已經為產品發表會訂下了一個暫定日期。' },
-      { word: 'comply with', pos: 'phr. v.', phonetic: '/kəmˈplaɪ wɪð/', category: '片語動詞', meaning: '遵守；依從（法規、要求）', example: 'All factories must comply with strict environmental standards.', exampleZh: '所有工廠都必須遵守嚴格的環保標準。' },
-      { word: 'adverse', pos: 'adj.', phonetic: '/ædˈvɝːs/', category: '易混淆字', meaning: '不利的；負面的（易混：averse 反對的）', example: 'Adverse weather conditions delayed the cargo shipment.', exampleZh: '惡劣的天氣條件延誤了貨物運輸。' },
-      { word: 'expedite', pos: 'verb', phonetic: '/ˈek.spə.daɪt/', category: '正式商務', meaning: '加快；促進（進度、流程）', example: 'We paid an extra fee to expedite the customs clearance.', exampleZh: '我們支付了額外費用以加快海關清關速度。' },
-      { word: 'carry out', pos: 'phr. v.', phonetic: '/ˈkær.i aʊt/', category: '片語動詞', meaning: '執行；進行（研究、計畫）', example: 'The marketing team will carry out a customer satisfaction survey.', exampleZh: '行銷團隊將進行一項客戶滿意度調查。' },
-      { word: 'allocate funds', pos: 'collocation', phonetic: '/ˈæl.ə.keɪt fʌndz/', category: '搭配詞', meaning: '撥款；分配資金', example: 'The board agreed to allocate funds for renewable energy research.', exampleZh: '董事會同意撥款用於再生能源研究。' },
-      { word: 'comprehensive', pos: 'adj.', phonetic: '/ˌkɑːm.prəˈhen.sɪv/', category: '易混淆字', meaning: '全面的；詳盡的（易混：comprehensible 可理解的）', example: 'The report provides a comprehensive analysis of market trends.', exampleZh: '這份報告提供了市場趨勢的全面分析。' },
-      { word: 'reconcile', pos: 'verb', phonetic: '/ˈrek.ən.saɪl/', category: '正式商務', meaning: '核對（帳目）；調解', example: 'Accountants reconcile the bank statements at the end of each month.', exampleZh: '會計師每月底都會核對銀行對帳單。' },
-      { word: 'take over', pos: 'phr. v.', phonetic: '/teɪk ˈoʊ.vɚ/', category: '片語動詞', meaning: '接管；收購（公司或職務）', example: 'Ms. Chen will take over as regional director starting next Monday.', exampleZh: '陳女士將從下週一起接任區域總監一職。' }
-    ];
+    // ==========================================
+    // 2. 合併外掛批次並執行不分大小寫嚴格去重
+    // ==========================================
+    if (Array.isArray(window.EXTRA_VOCAB_BATCHES)) {
+      RAW_VOCAB_LIST.push(...window.EXTRA_VOCAB_BATCHES);
+    }
 
-    // =========================================================================
-    // 2. 應用程式核心狀態與本地儲存管理 (localStorage)
-    // =========================================================================
-    const STORAGE_KEY = 'toeic_850_vocab_app_v3';
+    const VOCAB_DATA = (() => {
+      const seen = new Map();
+      RAW_VOCAB_LIST.forEach((line) => {
+        if (!line || typeof line !== "string") return;
+        const parts = line.split("|").map((s) => s.trim());
+        if (parts.length < 6) return;
+        const word = parts[0];
+        const key = word.toLowerCase();
+        if (!seen.has(key)) {
+          seen.set(key, {
+            id: key,
+            word: word,
+            phonetic: parts[1] || "",
+            pos: parts[2] || "",
+            meaning: parts[3] || "",
+            sentence: parts[4] || "",
+            translation: parts[5] || "",
+            category: parts[6] || "商務核心"
+          });
+        }
+      });
+      return Array.from(seen.values());
+    })();
 
-    let appState = {
-      settings: {
-        targetScore: 850,
-        examDate: '2027-04-22',
-        totalGoal: 2650,
-        streak: 1,
-        morningTime: '07:30',
-        eveningTime: '20:00',
-        accent: 'US'
-      },
-      currentDay: 1,
-      activeTab: 'daily',
-      dailyCategory: 'ALL',
-      eveningFilter: 'ALL',
-      focusMode: 'flashcard',
-      bankStatusFilter: 'ALL',
-      selfTestMode: false,
-      revealedIds: {},
-      statusMap: {}, // { [wordId]: 'learned' | 'review' }
-      vocabList: []
+    // ==========================================
+    // 3. 狀態持久化與預設排程（預設 2026-12-11 起至 2027-04-22）
+    // ==========================================
+    const STORAGE_KEY = "toeic_master_gh_v6";
+    const DEFAULT_SETTINGS = {
+      targetScore: 850,
+      startDate: "2026-12-11",
+      targetDate: "2027-04-22",
+      dailyQuota: 12
     };
 
-    let flashcardDeck = [];
-    let flashcardIndex = 0;
-    let isCardFlipped = false;
+    let state = {
+      settings: { ...DEFAULT_SETTINGS },
+      statusMap: {}, // { [wordId]: 'mastered' | 'review' }
+      accent: "US",
+      globalMask: false,
+      streak: 1,
+      lastStudyDate: ""
+    };
 
+    let currentDayIndex = 0; // 0-based (0 = Day 1)
+    let revealedSet = new Set();
+    let reviewSubMode = "list";
+    let fcList = [];
+    let fcIndex = 0;
     let quizQuestions = [];
-    let currentQuizIndex = 0;
+    let quizCurrent = 0;
     let quizScore = 0;
+
+    // 純本地日曆日期轉換（避免 UTC 時區偏移）
+    function parseLocalYMD(ymdStr) {
+      const [y, m, d] = (ymdStr || "2026-12-11").split("-").map(Number);
+      return new Date(y, (m || 1) - 1, d || 1, 0, 0, 0, 0);
+    }
+
+    function getTodayLocal() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+    }
+
+    function formatYMD(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function diffDaysLocal(startObj, endObj) {
+      const msPerDay = 24 * 60 * 60 * 1000;
+      return Math.round((endObj.getTime() - startObj.getTime()) / msPerDay);
+    }
 
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          appState = {
-            ...appState,
-            ...parsed,
-            settings: { ...appState.settings, ...(parsed.settings || {}) }
-          };
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          if (parsed.statusMap) state.statusMap = parsed.statusMap;
+          if (parsed.accent) state.accent = parsed.accent;
+          if (typeof parsed.globalMask === "boolean") state.globalMask = parsed.globalMask;
+          if (parsed.streak) state.streak = parsed.streak;
+          if (parsed.lastStudyDate) state.lastStudyDate = parsed.lastStudyDate;
         }
       } catch (e) {
-        console.warn('讀取儲存狀態失敗，使用預設狀態', e);
+        console.warn("讀取本機紀錄失敗，使用預設狀態", e);
       }
-
-      if (!Array.isArray(appState.vocabList) || appState.vocabList.length === 0) {
-        appState.vocabList = [...INITIAL_VOCAB_DATA];
-        saveState();
-      }
+      updateStreak();
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          settings: appState.settings,
-          currentDay: appState.currentDay,
-          selfTestMode: appState.selfTestMode,
-          statusMap: appState.statusMap,
-          vocabList: appState.vocabList
-        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        console.warn('儲存狀態失敗', e);
+        console.warn("儲存本機紀錄失敗", e);
       }
     }
 
-    // =========================================================================
-    // 3. 雙重備援真人英語發音引擎 (單字真人詞典語音 + 長句高清語音合成)
-    // =========================================================================
-    let activeAudioPlayer = null;
-    let activeSpeakerBtn = null;
-    let isAudioUnlocked = false;
-    let preferredEnglishVoices = { US: null, UK: null };
-
-    function loadEnglishVoices() {
-      if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || voices.length === 0) return;
-
-      const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-      const pickBest = (langPrefix, preferredNames) => {
-        const pool = enVoices.filter(v => v.lang.toLowerCase().includes(langPrefix));
-        for (const name of preferredNames) {
-          const found = pool.find(v => v.name.toLowerCase().includes(name));
-          if (found) return found;
-        }
-        return pool[0] || enVoices[0] || null;
-      };
-
-      preferredEnglishVoices.US = pickBest('us', ['google us', 'samantha', 'ava', 'allison', 'natural', 'enhanced', 'premium', 'microsoft aria', 'microsoft jenny']);
-      preferredEnglishVoices.UK = pickBest('gb', ['google uk', 'daniel', 'serena', 'kate', 'natural', 'enhanced', 'premium', 'microsoft libby']);
-    }
-
-    if ('speechSynthesis' in window) {
-      loadEnglishVoices();
-      window.speechSynthesis.onvoiceschanged = loadEnglishVoices;
-    }
-
-    function unlockMobileAudio() {
-      if (isAudioUnlocked) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          const ctx = new AudioCtx();
-          if (ctx.state === 'suspended') {
-            ctx.resume();
-          }
-          const buffer = ctx.createBuffer(1, 1, 22050);
-          const source = ctx.createBufferSource();
-          source.buffer = buffer;
-          source.connect(ctx.destination);
-          source.start(0);
-        }
-        isAudioUnlocked = true;
-      } catch (e) {}
-    }
-
-    function setAudioAccent(accent) {
-      appState.settings.accent = accent;
+    function updateStreak() {
+      const todayStr = formatYMD(getTodayLocal());
+      if (!state.lastStudyDate) {
+        state.lastStudyDate = todayStr;
+        state.streak = 1;
+        saveState();
+        return;
+      }
+      if (state.lastStudyDate === todayStr) return;
+      const lastDate = parseLocalYMD(state.lastStudyDate);
+      const todayDate = getTodayLocal();
+      const gap = diffDaysLocal(lastDate, todayDate);
+      if (gap === 1) {
+        state.streak += 1;
+      } else if (gap > 1) {
+        state.streak = 1;
+      }
+      state.lastStudyDate = todayStr;
       saveState();
-      updateAccentButtons();
-      showToast('🎙️', accent === 'US' ? '已切換為美式真人發音 (US)' : '已切換為英式真人發音 (UK)');
     }
 
-    function updateAccentButtons() {
-      const accent = appState.settings.accent || 'US';
-      const usBtn = document.getElementById('accentBtn-US');
-      const ukBtn = document.getElementById('accentBtn-UK');
-      if (!usBtn || !ukBtn) return;
+    // ==========================================
+    // 4. 確定性每日單字分派引擎（嚴格線性無重複）
+    // ==========================================
+    function getScheduleMeta() {
+      const startObj = parseLocalYMD(state.settings.startDate);
+      const targetObj = parseLocalYMD(state.settings.targetDate);
+      const todayObj = getTodayLocal();
 
-      if (accent === 'US') {
-        usBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-900 shadow-xs transition';
-        ukBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-slate-800 transition';
-      } else {
-        ukBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-900 shadow-xs transition';
-        usBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-slate-800 transition';
-      }
-    }
+      const totalPeriodDays = Math.max(1, diffDaysLocal(startObj, targetObj) + 1);
+      const vocabDays = Math.max(1, Math.ceil(VOCAB_DATA.length / state.settings.dailyQuota));
+      const maxNavDays = Math.max(totalPeriodDays, vocabDays);
 
-    function clearSpeakerHighlight() {
-      if (activeSpeakerBtn) {
-        activeSpeakerBtn.classList.remove('audio-playing');
-        activeSpeakerBtn = null;
-      }
-    }
+      let todayDayIdx = diffDaysLocal(startObj, todayObj);
+      if (todayDayIdx < 0) todayDayIdx = 0;
+      if (todayDayIdx >= maxNavDays) todayDayIdx = maxNavDays - 1;
 
-    // 播放整句英文例句（採用裝置高清語音 + 線上長句語音雙備援）
-    function speakSentence(sentence, btnEl = null) {
-      const cleanText = (sentence || '').trim();
-      if (!cleanText) return;
+      const daysLeft = Math.max(0, diffDaysLocal(todayObj, targetObj));
 
-      const isUK = appState.settings.accent === 'UK';
-      loadEnglishVoices();
-
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(cleanText);
-          utterance.lang = isUK ? 'en-GB' : 'en-US';
-          const chosenVoice = isUK ? preferredEnglishVoices.UK : preferredEnglishVoices.US;
-          if (chosenVoice) utterance.voice = chosenVoice;
-          utterance.rate = 0.92;
-          utterance.pitch = 1.0;
-
-          let started = false;
-          utterance.onstart = () => {
-            started = true;
-          };
-          utterance.onend = () => {
-            clearSpeakerHighlight();
-          };
-          utterance.onerror = () => {
-            playOnlineSentenceFallback(cleanText, isUK);
-          };
-
-          window.speechSynthesis.speak(utterance);
-
-          // iOS Safari 保護機制：若 350ms 內未成功啟動 speechSynthesis，自動切換線上語音流
-          setTimeout(() => {
-            if (!started && !window.speechSynthesis.speaking) {
-              playOnlineSentenceFallback(cleanText, isUK);
-            }
-          }, 350);
-          return;
-        } catch (e) {
-          playOnlineSentenceFallback(cleanText, isUK);
-          return;
-        }
-      }
-
-      playOnlineSentenceFallback(cleanText, isUK);
-    }
-
-    function playOnlineSentenceFallback(sentence, isUK) {
-      const encoded = encodeURIComponent(sentence);
-      const url = `https://dict.youdao.com/dictvoice?audio=${encoded}&le=eng&type=${isUK ? 1 : 2}`;
-      const audio = new Audio(url);
-      activeAudioPlayer = audio;
-      audio.onended = clearSpeakerHighlight;
-      audio.onerror = () => {
-        clearSpeakerHighlight();
-        showToast('🔇', '請確認手機側邊未開啟靜音，或改用 Safari / Chrome 開啟');
+      return {
+        startObj,
+        targetObj,
+        todayObj,
+        totalPeriodDays,
+        vocabDays,
+        maxNavDays,
+        todayDayIdx,
+        daysLeft
       };
-      audio.play().catch(() => {
-        clearSpeakerHighlight();
-        showToast('🔇', '請確認手機未開啟靜音並調高媒體音量');
-      });
     }
 
-    function speakText(text, btnEl = null) {
-      if (!text) return;
-      unlockMobileAudio();
+    function getWordsForDay(dayIdx) {
+      const quota = state.settings.dailyQuota;
+      const start = dayIdx * quota;
+      if (start >= VOCAB_DATA.length) return [];
+      return VOCAB_DATA.slice(start, start + quota);
+    }
 
-      if (activeAudioPlayer) {
-        try {
-          activeAudioPlayer.pause();
-          activeAudioPlayer.currentTime = 0;
-        } catch (e) {}
+    function getDayDateLabel(dayIdx) {
+      const { startObj } = getScheduleMeta();
+      const d = new Date(startObj.getTime());
+      d.setDate(d.getDate() + dayIdx);
+      const weekDays = ["日", "一", "二", "三", "四", "五", "六"];
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `Day ${dayIdx + 1} · ${mm}/${dd} (${weekDays[d.getDay()]})`;
+    }
+
+    // ==========================================
+    // 5. 真人英語發音雙重備援引擎
+    // ==========================================
+    let currentAudio = null;
+
+    function speakText(text, mode, btnEl) {
+      if (!text) return;
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
       }
-      if ('speechSynthesis' in window) {
+      if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
-      clearSpeakerHighlight();
 
       if (btnEl) {
-        activeSpeakerBtn = btnEl;
-        btnEl.classList.add('audio-playing');
+        document.querySelectorAll(".speaking-pulse").forEach((el) => el.classList.remove("speaking-pulse"));
+        btnEl.classList.add("speaking-pulse");
+        setTimeout(() => btnEl.classList.remove("speaking-pulse"), 1800);
       }
 
-      const cleanText = text.trim();
-      const wordCount = cleanText.split(/\s+/).length;
+      const wordCount = text.trim().split(/\s+/).length;
+      const isUK = state.accent === "UK";
 
-      // 超過 3 個字的完整例句，走整句高清朗讀引擎（避免詞典單字 API 拒絕長句）
-      if (wordCount > 3) {
-        speakSentence(cleanText, btnEl);
-        return;
-      }
-
-      const isUK = appState.settings.accent === 'UK';
-      const primaryType = isUK ? 1 : 2;
-      const secondaryType = isUK ? 2 : 1;
-      const encoded = encodeURIComponent(cleanText);
-
-      const primaryUrl = `https://dict.youdao.com/dictvoice?audio=${encoded}&type=${primaryType}`;
-      const secondaryUrl = `https://dict.youdao.com/dictvoice?audio=${encoded}&type=${secondaryType}`;
-
-      const audio = new Audio();
-      activeAudioPlayer = audio;
-      audio.preload = 'auto';
-      audio.src = primaryUrl;
-
-      let fallbackAttempted = false;
-
-      const triggerWebSpeechFallback = () => {
-        speakSentence(cleanText, btnEl);
-      };
-
-      audio.onended = () => {
-        clearSpeakerHighlight();
-      };
-
-      audio.onerror = () => {
-        if (!fallbackAttempted) {
-          fallbackAttempted = true;
-          audio.src = secondaryUrl;
-          audio.play().catch(triggerWebSpeechFallback);
-        } else {
-          triggerWebSpeechFallback();
-        }
-      };
-
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          if (!fallbackAttempted) {
-            fallbackAttempted = true;
-            audio.src = secondaryUrl;
-            audio.play().catch(triggerWebSpeechFallback);
-          } else {
-            triggerWebSpeechFallback();
-          }
+      // 單字或短片語（<= 3 字）優先使用詞典真人錄音流
+      if (mode === "word" && wordCount <= 3) {
+        const typeParam = isUK ? 1 : 2;
+        const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=${typeParam}`;
+        const audio = new Audio(url);
+        currentAudio = audio;
+        audio.play().catch(() => {
+          fallbackTTS(text, isUK);
         });
-      }
-    }
-
-    function testHumanAudio(btnEl) {
-      speakText('implement', btnEl);
-      showToast('🔊', '正在播放真人發音示範（請確認手機側邊非靜音狀態）');
-    }
-
-    // =========================================================================
-    // 4. 頂部儀表板數據更新
-    // =========================================================================
-    function updateDashboard() {
-      const { targetScore, examDate, totalGoal, streak } = appState.settings;
-
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const target = new Date(examDate);
-      target.setHours(0, 0, 0, 0);
-      const diffDays = Math.max(0, Math.ceil((target - today) / (1000 * 60 * 60 * 24)));
-
-      document.getElementById('headerTargetScore').textContent = targetScore;
-      document.getElementById('titleTargetScore').textContent = targetScore;
-      document.getElementById('headerExamDate').textContent = examDate.replace(/-/g, '/');
-      document.getElementById('headerCountdown').textContent = diffDays;
-      document.getElementById('headerTotalGoal').textContent = totalGoal.toLocaleString();
-      document.getElementById('streakCount').textContent = streak;
-
-      let learnedCount = 0;
-      let reviewCount = 0;
-      Object.values(appState.statusMap).forEach(st => {
-        if (st === 'learned') learnedCount++;
-        if (st === 'review') reviewCount++;
-      });
-
-      const unmarkedCount = Math.max(0, totalGoal - learnedCount - reviewCount);
-
-      document.getElementById('statLearned').textContent = learnedCount;
-      document.getElementById('statReview').textContent = reviewCount;
-      document.getElementById('statUnmarked').textContent = unmarkedCount.toLocaleString();
-      document.getElementById('focusReviewBadge').textContent = reviewCount;
-
-      const learnedPct = Math.min(100, (learnedCount / totalGoal) * 100);
-      const reviewPct = Math.min(100 - learnedPct, (reviewCount / totalGoal) * 100);
-      document.getElementById('barLearned').style.width = `${learnedPct}%`;
-      document.getElementById('barReview').style.width = `${reviewPct}%`;
-    }
-
-    // =========================================================================
-    // 5. 淺色高質感單字卡片渲染器
-    // =========================================================================
-    function createWordCardHTML(item, forceMask = false) {
-      const status = appState.statusMap[item.id] || null;
-      const isLearned = status === 'learned';
-      const isReview = status === 'review';
-
-      const shouldMask = (appState.selfTestMode || forceMask) && !appState.revealedIds[item.id];
-
-      const cardBorder = isReview
-        ? 'border-amber-400/90 ring-1 ring-amber-200/60'
-        : isLearned
-        ? 'border-emerald-300/90'
-        : 'border-slate-200/90';
-
-      const learnedBtnClass = isLearned
-        ? 'bg-emerald-600 text-white font-bold border-emerald-600 shadow-xs'
-        : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-emerald-400 hover:text-emerald-700';
-
-      const reviewBtnClass = isReview
-        ? 'bg-amber-500 text-white font-bold border-amber-500 shadow-xs'
-        : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-amber-400 hover:text-amber-700';
-
-      const categoryBadgeMap = {
-        '正式商務': 'text-slate-700 bg-slate-100 border-slate-200',
-        '易混淆字': 'text-purple-700 bg-purple-50 border-purple-200',
-        '片語動詞': 'text-sky-700 bg-sky-50 border-sky-200',
-        '搭配詞': 'text-teal-700 bg-teal-50 border-teal-200'
-      };
-      const catBadgeClass = categoryBadgeMap[item.category] || 'text-slate-600 bg-slate-100 border-slate-200';
-
-      return `
-        <div class="bg-white rounded-2xl p-4 border ${cardBorder} shadow-xs transition-all">
-          <!-- 單字標題列 + 右側自測眼睛與發音按鈕 -->
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center flex-wrap gap-2">
-                <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">${item.word}</h3>
-                <span class="text-xs font-bold text-amber-600">${item.pos}</span>
-                <span class="text-xs text-slate-400 font-mono">${item.phonetic || ''}</span>
-              </div>
-              <div class="mt-1">
-                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold border ${catBadgeClass}">${item.category}</span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="toggleRevealWord(${item.id})" class="w-9 h-9 rounded-full ${shouldMask ? 'bg-amber-100 text-amber-700 border border-amber-300' : 'bg-slate-100 text-slate-500 hover:text-slate-800'} flex items-center justify-center active:scale-90 transition" title="自測遮罩切換">
-                ${shouldMask ? '👁️' : '🙈'}
-              </button>
-              <button onclick="speakText('${item.word.replace(/'/g, "\\'")}', this)" class="w-9 h-9 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-600 flex items-center justify-center border border-amber-200/80 active:scale-90 transition" title="聆聽單字真人發音">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- 中文意思與商務例句 (自測遮罩區) -->
-          <div onclick="${shouldMask ? `toggleRevealWord(${item.id})` : ''}" class="mt-2.5 relative ${shouldMask ? 'cursor-pointer' : ''}">
-            <div class="${shouldMask ? 'masked-blur' : 'unmasked-clear'}">
-              <div class="text-base font-bold text-slate-800">${item.meaning}</div>
-              <div class="mt-2 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
-                <div class="flex items-start justify-between gap-2">
-                  <p class="text-[13px] text-slate-700 italic leading-relaxed flex-1">${item.example}</p>
-                  <button onclick="event.stopPropagation(); speakText('${item.example.replace(/'/g, "\\'")}', this)" class="px-2 py-1 rounded-lg bg-white hover:bg-amber-50 text-amber-700 border border-slate-200 text-[11px] font-bold shrink-0 active:scale-95 transition" title="朗讀整句例句">
-                    🔊 例句
-                  </button>
-                </div>
-                <p class="text-xs text-slate-500 mt-1">${item.exampleZh}</p>
-              </div>
-            </div>
-            ${shouldMask ? `
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span class="px-3.5 py-1.5 rounded-full bg-white/95 border border-amber-300 text-amber-800 text-xs font-bold shadow-sm">
-                  點擊揭曉中文與例句
-                </span>
-              </div>
-            ` : ''}
-          </div>
-
-          <!-- 互斥狀態按鈕列：已學會 / 需複習 -->
-          <div class="mt-3 flex items-center justify-end gap-2">
-            <button onclick="setWordStatus(${item.id}, 'learned')" class="px-3.5 py-1.5 rounded-full text-xs border transition flex items-center gap-1 active:scale-95 ${learnedBtnClass}">
-              <span>✓</span>
-              <span>已學會</span>
-            </button>
-            <button onclick="setWordStatus(${item.id}, 'review')" class="px-3.5 py-1.5 rounded-full text-xs border transition flex items-center gap-1 active:scale-95 ${reviewBtnClass}">
-              <span>↻</span>
-              <span>需複習</span>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function setWordStatus(wordId, targetStatus) {
-      const current = appState.statusMap[wordId];
-      if (current === targetStatus) {
-        delete appState.statusMap[wordId];
       } else {
-        appState.statusMap[wordId] = targetStatus;
+        // 整句例句使用瀏覽器高清英語語音，若無回應則切換長句音訊流備援
+        fallbackTTS(text, isUK);
       }
+    }
+
+    function fallbackTTS(text, isUK) {
+      if ("speechSynthesis" in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = isUK ? "en-GB" : "en-US";
+        utter.rate = 0.94;
+        const voices = window.speechSynthesis.getVoices();
+        const preferred = voices.find((v) =>
+          isUK
+            ? v.lang.includes("en-GB") && (v.name.includes("Daniel") || v.name.includes("Google") || v.name.includes("Natural"))
+            : v.lang.includes("en-US") && (v.name.includes("Samantha") || v.name.includes("Ava") || v.name.includes("Google") || v.name.includes("Natural"))
+        ) || voices.find((v) => v.lang.startsWith(isUK ? "en-GB" : "en-US"));
+        if (preferred) utter.voice = preferred;
+        window.speechSynthesis.speak(utter);
+
+        // 若 iOS 內建視窗靜默未觸發 onstart，0.4 秒後啟動線上長句備援
+        let started = false;
+        utter.onstart = () => { started = true; };
+        setTimeout(() => {
+          if (!started && !window.speechSynthesis.speaking) {
+            const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&le=eng`;
+            const audio = new Audio(url);
+            currentAudio = audio;
+            audio.play().catch(() => {});
+          }
+        }, 400);
+      } else {
+        const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&le=eng`;
+        const audio = new Audio(url);
+        currentAudio = audio;
+        audio.play().catch(() => {});
+      }
+    }
+
+    function testAudioUnlock() {
+      const btn = document.getElementById("btnTestAudio");
+      speakText("Welcome to your TOEIC 850 vocabulary coach.", "sentence", btn);
+    }
+
+    function setAccent(acc) {
+      state.accent = acc;
       saveState();
-      updateDashboard();
-      renderCurrentView();
+      renderHeader();
     }
 
-    function toggleRevealWord(wordId) {
-      appState.revealedIds[wordId] = !appState.revealedIds[wordId];
-      renderCurrentView();
-    }
+    // ==========================================
+    // 6. 畫面渲染與互動控制
+    // ==========================================
+    function renderHeader() {
+      const { daysLeft } = getScheduleMeta();
+      document.getElementById("headerTargetScore").textContent = state.settings.targetScore;
+      document.getElementById("titleTargetScore").textContent = state.settings.targetScore;
+      document.getElementById("headerTargetDate").textContent = state.settings.targetDate.replace(/-/g, "/");
+      document.getElementById("headerDaysLeft").textContent = daysLeft;
+      document.getElementById("headerDailyQuota").textContent = state.settings.dailyQuota;
+      document.getElementById("headerTotalVocab").textContent = VOCAB_DATA.length;
+      document.getElementById("streakCount").textContent = state.streak;
 
-    function toggleGlobalSelfTest(enabled) {
-      appState.selfTestMode = enabled;
-      appState.revealedIds = {};
-      saveState();
-      renderDailyView();
-      showToast(enabled ? '🙈' : '👁️', enabled ? '已開啟自測遮罩模式' : '已顯示所有中文與例句');
-    }
-
-    // =========================================================================
-    // 6. 分頁切換與各分頁視圖邏輯 (Tab 1 ~ Tab 4)
-    // =========================================================================
-    function switchTab(tabName) {
-      appState.activeTab = tabName;
-      ['daily', 'evening', 'focus', 'bank'].forEach(t => {
-        const section = document.getElementById(`tab-${t}`);
-        const navBtn = document.getElementById(`nav-${t}`);
-        if (t === tabName) {
-          section.classList.remove('hidden');
-          navBtn.classList.remove('text-slate-400', 'hover:text-slate-700');
-          navBtn.classList.add('text-amber-600');
-          navBtn.querySelector('span').classList.replace('font-medium', 'font-bold');
-        } else {
-          section.classList.add('hidden');
-          navBtn.classList.remove('text-amber-600');
-          navBtn.classList.add('text-slate-400', 'hover:text-slate-700');
-          navBtn.querySelector('span').classList.replace('font-bold', 'font-medium');
-        }
+      let mastered = 0;
+      let review = 0;
+      VOCAB_DATA.forEach((item) => {
+        const st = state.statusMap[item.id];
+        if (st === "mastered") mastered++;
+        else if (st === "review") review++;
       });
-      renderCurrentView();
-      document.getElementById('mainContent').scrollTop = 0;
-    }
+      const total = VOCAB_DATA.length || 1;
+      const unmarked = Math.max(0, VOCAB_DATA.length - mastered - review);
 
-    function renderCurrentView() {
-      const tab = appState.activeTab;
-      if (tab === 'daily') renderDailyView();
-      else if (tab === 'evening') renderEveningView();
-      else if (tab === 'focus') {
-        if (appState.focusMode === 'flashcard') initFlashcards();
-        else renderFocusReviewList();
-      } else if (tab === 'bank') renderWordBank();
-    }
+      document.getElementById("statMastered").textContent = mastered;
+      document.getElementById("statReview").textContent = review;
+      document.getElementById("statUnmarked").textContent = unmarked;
+      document.getElementById("reviewTabCount").textContent = review;
 
-    function getMaxDay() {
-      return Math.max(...appState.vocabList.map(w => w.day), 1);
-    }
+      document.getElementById("barMastered").style.width = `${(mastered / total) * 100}%`;
+      document.getElementById("barReview").style.width = `${(review / total) * 100}%`;
 
-    function changeDay(delta) {
-      const maxDay = getMaxDay();
-      const next = appState.currentDay + delta;
-      if (next >= 1 && next <= maxDay) {
-        appState.currentDay = next;
-        appState.revealedIds = {};
-        saveState();
-        renderDailyView();
-        renderEveningView();
+      // 美式/英式按鈕樣式
+      const btnUS = document.getElementById("btnAccentUS");
+      const btnUK = document.getElementById("btnAccentUK");
+      if (state.accent === "US") {
+        btnUS.className = "px-2.5 py-1 rounded-lg font-bold border transition bg-slate-900 text-white border-slate-900";
+        btnUK.className = "px-2.5 py-1 rounded-lg font-bold border transition bg-white text-slate-600 border-slate-200";
+      } else {
+        btnUK.className = "px-2.5 py-1 rounded-lg font-bold border transition bg-slate-900 text-white border-slate-900";
+        btnUS.className = "px-2.5 py-1 rounded-lg font-bold border transition bg-white text-slate-600 border-slate-200";
+      }
+
+      // 自測遮罩總開關
+      const btnMask = document.getElementById("btnGlobalMask");
+      if (state.globalMask) {
+        btnMask.textContent = "🙈 自測遮罩：開";
+        btnMask.className = "px-2.5 py-1 rounded-lg font-bold border transition bg-amber-500 text-white border-amber-500";
+      } else {
+        btnMask.textContent = "👁️ 自測遮罩：關";
+        btnMask.className = "px-2.5 py-1 rounded-lg font-bold border transition bg-white text-slate-700 border-slate-200";
       }
     }
 
-    function setDailyCategory(cat) {
-      appState.dailyCategory = cat;
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.className = 'cat-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-xs shrink-0';
-        } else {
-          btn.className = 'cat-pill px-3 py-1.5 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 shrink-0';
-        }
-      });
-      renderDailyView();
+    function populateDayDropdown() {
+      const { maxNavDays, todayDayIdx } = getScheduleMeta();
+      const sel = document.getElementById("daySelector");
+      sel.innerHTML = "";
+      for (let i = 0; i < maxNavDays; i++) {
+        const words = getWordsForDay(i);
+        const label = getDayDateLabel(i);
+        const suffix = words.length > 0 ? `（${words.length} 詞）` : "（考前總複習週）";
+        const todayTag = i === todayDayIdx ? " ★今日" : "";
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `${label}${suffix}${todayTag}`;
+        sel.appendChild(opt);
+      }
+      sel.value = currentDayIndex;
     }
 
-    function renderDailyView() {
-      const day = appState.currentDay;
-      const maxDay = getMaxDay();
-      const dayTopics = {
-        1: '辦公室與行政 · 高頻商務用語',
-        2: '商務談判與合約 · 易混淆字與搭配詞',
-        3: '財務、採購與供應鏈 · 片語動詞'
-      };
+    function renderTodayView() {
+      const { todayDayIdx, vocabDays } = getScheduleMeta();
+      document.getElementById("dayTitle").textContent = getDayDateLabel(currentDayIndex);
+      document.getElementById("daySelector").value = currentDayIndex;
 
-      const baseDate = new Date(2026, 11, 11);
-      baseDate.setDate(baseDate.getDate() + (day - 1));
-      const weekdays = ['日', '一', '二', '三', '四', '五', '六'];
-      const dateStr = `${baseDate.getMonth() + 1}/${baseDate.getDate()} (${weekdays[baseDate.getDay()]})`;
-
-      document.getElementById('dailyDayTitle').textContent = `Day ${day} · ${dateStr}`;
-      document.getElementById('dailyDaySubtitle').textContent = dayTopics[day] || `第 ${day} 批多益高分核心字彙`;
-      document.getElementById('prevDayBtn').style.opacity = day <= 1 ? '0.35' : '1';
-      document.getElementById('nextDayBtn').style.opacity = day >= maxDay ? '0.35' : '1';
-      document.getElementById('selfTestToggle').checked = appState.selfTestMode;
-
-      let words = appState.vocabList.filter(w => w.day === day);
-      if (appState.dailyCategory !== 'ALL') {
-        words = words.filter(w => w.category === appState.dailyCategory);
+      const badge = document.getElementById("todayBadge");
+      if (currentDayIndex === todayDayIdx) {
+        badge.textContent = "今日進度";
+        badge.className = "text-[10px] font-bold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full";
+      } else if (currentDayIndex < todayDayIdx) {
+        badge.textContent = "先前課程";
+        badge.className = "text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full";
+      } else {
+        badge.textContent = "預習課程";
+        badge.className = "text-[10px] font-bold bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full";
       }
 
-      const container = document.getElementById('dailyWordList');
+      const words = getWordsForDay(currentDayIndex);
+      const listEl = document.getElementById("todayWordList");
+
       if (words.length === 0) {
-        container.innerHTML = `<div class="text-center py-10 bg-white rounded-2xl border border-slate-200 text-slate-400 text-sm">此篩選分類下目前沒有單字</div>`;
-        return;
-      }
-      container.innerHTML = words.map(w => createWordCardHTML(w, false)).join('');
-    }
+        document.getElementById("daySubtitle").textContent = `全庫 ${VOCAB_DATA.length} 詞新字進度已完成 · 進入考前總複習期`;
+        document.getElementById("dailyReviewText").textContent = "全庫複習階段";
+        document.getElementById("dailyReviewBar").style.width = "100%";
 
-    // --- Tab 2: 晚上 8:00 複習專區 ---
-    function setEveningFilter(filter) {
-      appState.eveningFilter = filter;
-      ['ALL', 'UNMARKED', 'REVIEW'].forEach(f => {
-        const btn = document.getElementById(`evFilter-${f}`);
-        if (f === filter) {
-          btn.className = 'py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition';
-        } else {
-          btn.className = 'py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
-        }
-      });
-      renderEveningView();
-    }
-
-    function renderEveningView() {
-      const dayWords = appState.vocabList.filter(w => w.day === appState.currentDay);
-      const total = dayWords.length;
-      const done = dayWords.filter(w => appState.statusMap[w.id] === 'learned' || appState.statusMap[w.id] === 'review').length;
-      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
-      document.getElementById('eveningDayBadge').textContent = `Day ${appState.currentDay} 批次`;
-      document.getElementById('eveningDoneCount').textContent = done;
-      document.getElementById('eveningTotalCount').textContent = total;
-      document.getElementById('eveningPercent').textContent = `${pct}%`;
-      document.getElementById('eveningProgressBar').style.width = `${pct}%`;
-
-      let filtered = dayWords;
-      if (appState.eveningFilter === 'UNMARKED') {
-        filtered = dayWords.filter(w => !appState.statusMap[w.id]);
-      } else if (appState.eveningFilter === 'REVIEW') {
-        filtered = dayWords.filter(w => appState.statusMap[w.id] === 'review');
-      }
-
-      const container = document.getElementById('eveningWordList');
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500 text-sm">🎉 太棒了！此條件下的單字皆已完成今晚複習檢核</div>`;
-        return;
-      }
-      container.innerHTML = filtered.map(w => createWordCardHTML(w, true)).join('');
-    }
-
-    // --- Tab 3: 專注複習 (3D 閃卡 + 需複習佇列) ---
-    function setFocusMode(mode) {
-      appState.focusMode = mode;
-      const fcBtn = document.getElementById('focusBtn-flashcard');
-      const rlBtn = document.getElementById('focusBtn-reviewlist');
-      const fcBox = document.getElementById('flashcardContainer');
-      const rlBox = document.getElementById('focusReviewListContainer');
-
-      if (mode === 'flashcard') {
-        fcBtn.className = 'py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-xs transition';
-        rlBtn.className = 'py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 transition';
-        fcBox.classList.remove('hidden');
-        rlBox.classList.add('hidden');
-        initFlashcards();
-      } else {
-        rlBtn.className = 'py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-xs transition';
-        fcBtn.className = 'py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 transition';
-        rlBox.classList.remove('hidden');
-        fcBox.classList.add('hidden');
-        renderFocusReviewList();
-      }
-    }
-
-    function initFlashcards() {
-      const source = document.getElementById('flashcardSourceSelect').value;
-      if (source === 'REVIEW_ONLY') {
-        flashcardDeck = appState.vocabList.filter(w => appState.statusMap[w.id] === 'review');
-      } else if (source === 'CURRENT_DAY') {
-        flashcardDeck = appState.vocabList.filter(w => w.day === appState.currentDay);
-      } else {
-        flashcardDeck = appState.vocabList.filter(w => appState.statusMap[w.id] !== 'learned');
-      }
-
-      if (flashcardDeck.length === 0) {
-        flashcardDeck = appState.vocabList.filter(w => w.day === appState.currentDay);
-      }
-
-      flashcardIndex = 0;
-      isCardFlipped = false;
-      renderFlashcard();
-    }
-
-    function renderFlashcard() {
-      const inner = document.getElementById('flashcardInner');
-      inner.classList.remove('rotate-y-180');
-      isCardFlipped = false;
-
-      if (flashcardDeck.length === 0) return;
-      const item = flashcardDeck[flashcardIndex];
-
-      document.getElementById('flashcardCounter').textContent = `${flashcardIndex + 1} / ${flashcardDeck.length}`;
-      document.getElementById('fcCategory').textContent = item.category;
-      document.getElementById('fcWord').textContent = item.word;
-      document.getElementById('fcPos').textContent = item.pos;
-      document.getElementById('fcPhonetic').textContent = item.phonetic || '';
-
-      document.getElementById('fcBackWord').textContent = item.word;
-      document.getElementById('fcBackPos').textContent = item.pos;
-      document.getElementById('fcMeaning').textContent = item.meaning;
-      document.getElementById('fcExample').textContent = item.example;
-      document.getElementById('fcExampleZh').textContent = item.exampleZh;
-    }
-
-    function flipFlashcard() {
-      const inner = document.getElementById('flashcardInner');
-      isCardFlipped = !isCardFlipped;
-      if (isCardFlipped) {
-        inner.classList.add('rotate-y-180');
-      } else {
-        inner.classList.remove('rotate-y-180');
-      }
-    }
-
-    function prevFlashcard() {
-      if (flashcardDeck.length === 0) return;
-      flashcardIndex = (flashcardIndex - 1 + flashcardDeck.length) % flashcardDeck.length;
-      renderFlashcard();
-    }
-
-    function nextFlashcard() {
-      if (flashcardDeck.length === 0) return;
-      flashcardIndex = (flashcardIndex + 1) % flashcardDeck.length;
-      renderFlashcard();
-    }
-
-    function markFlashcardStatus(status) {
-      const item = flashcardDeck[flashcardIndex];
-      if (!item) return;
-      appState.statusMap[item.id] = status;
-      saveState();
-      updateDashboard();
-      showToast(status === 'learned' ? '✓' : '↻', status === 'learned' ? `已學會「${item.word}」` : `已將「${item.word}」加入需複習`);
-      nextFlashcard();
-    }
-
-    function speakCurrentFlashcard(btnEl) {
-      if (flashcardDeck[flashcardIndex]) {
-        speakText(flashcardDeck[flashcardIndex].word, btnEl);
-      }
-    }
-
-    function speakCurrentFlashcardExample(btnEl) {
-      if (flashcardDeck[flashcardIndex]) {
-        speakText(flashcardDeck[flashcardIndex].example, btnEl);
-      }
-    }
-
-    function renderFocusReviewList() {
-      const reviewWords = appState.vocabList.filter(w => appState.statusMap[w.id] === 'review');
-      const container = document.getElementById('focusReviewListContainer');
-
-      if (reviewWords.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-12 bg-white rounded-2xl border border-slate-200 px-4">
-            <div class="text-3xl mb-2">🌟</div>
-            <div class="text-sm font-bold text-slate-800">目前沒有標記為「需複習」的單字</div>
-            <p class="text-xs text-slate-500 mt-1">在學習過程中點擊「↻ 需複習」，單字就會自動集中到這裡加強記憶！</p>
+        listEl.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-100 text-center space-y-3">
+            <div class="text-4xl">🏆</div>
+            <h3 class="text-base font-extrabold text-slate-900">新單字進度已全數完成（共 ${vocabDays} 天課程）！</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">
+              接下來的日子系統為您安排為「考前黃金總複習週」，不會重複派發舊字混淆進度。建議立即前往專注複習區消滅「需複習」單字！
+            </p>
+            <div class="pt-2 flex justify-center gap-2">
+              <button onclick="switchTab('review')" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
+                前往專注複習區 →
+              </button>
+              <button onclick="startDailyQuiz(true)" class="px-4 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold">
+                全庫隨機 10 題測驗
+              </button>
+            </div>
           </div>
         `;
         return;
       }
-      container.innerHTML = reviewWords.map(w => createWordCardHTML(w, false)).join('');
-    }
 
-    // --- Tab 4: 單字庫管理 ---
-    function setBankStatusFilter(status) {
-      appState.bankStatusFilter = status;
-      document.querySelectorAll('.bstatus-pill').forEach(btn => {
-        if (btn.dataset.bstatus === status) {
-          btn.className = 'bstatus-pill px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shrink-0';
-        } else {
-          btn.className = 'bstatus-pill px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 shrink-0';
-        }
+      // 統計當日主題與晚間複習完成度
+      const categories = [...new Set(words.map((w) => w.category))].slice(0, 3).join(" · ");
+      document.getElementById("daySubtitle").textContent = categories;
+
+      let checkedCount = 0;
+      words.forEach((w) => {
+        if (state.statusMap[w.id]) checkedCount++;
       });
-      renderWordBank();
+      document.getElementById("dailyReviewText").textContent = `${checkedCount} / ${words.length} 已檢核`;
+      document.getElementById("dailyReviewBar").style.width = `${(checkedCount / words.length) * 100}%`;
+
+      listEl.innerHTML = words.map((item) => createWordCardHTML(item)).join("");
     }
 
-    function renderWordBank() {
-      const query = (document.getElementById('bankSearchInput').value || '').trim().toLowerCase();
-      const statusFilter = appState.bankStatusFilter;
+    function createWordCardHTML(item) {
+      const status = state.statusMap[item.id] || "";
+      const isMasked = state.globalMask && !revealedSet.has(item.id);
+      const safeWord = item.word.replace(/'/g, "\\'");
+      const safeSent = item.sentence.replace(/'/g, "\\'");
 
-      let list = appState.vocabList;
-      if (statusFilter === 'learned') {
-        list = list.filter(w => appState.statusMap[w.id] === 'learned');
-      } else if (statusFilter === 'review') {
-        list = list.filter(w => appState.statusMap[w.id] === 'review');
-      } else if (statusFilter === 'unmarked') {
-        list = list.filter(w => !appState.statusMap[w.id]);
-      }
+      const masteredBtnClass =
+        status === "mastered"
+          ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
+          : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700";
 
-      if (query) {
-        list = list.filter(w =>
-          w.word.toLowerCase().includes(query) ||
-          w.meaning.toLowerCase().includes(query) ||
-          w.example.toLowerCase().includes(query)
-        );
-      }
+      const reviewBtnClass =
+        status === "review"
+          ? "bg-amber-500 text-white border-amber-500 shadow-xs"
+          : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-amber-50 hover:text-amber-700";
 
-      document.getElementById('bankLoadedCount').textContent = appState.vocabList.length;
-      document.getElementById('bankFilteredCount').textContent = `顯示 ${list.length} 筆`;
+      return `
+        <article class="bg-white rounded-2xl p-4 card-shadow border ${status === "mastered" ? "border-emerald-200" : status === "review" ? "border-amber-300" : "border-slate-100"} transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-baseline gap-2 flex-wrap">
+                <h3 class="text-xl font-black text-slate-900 tracking-tight">${item.word}</h3>
+                <span class="text-xs font-bold text-indigo-600">${item.pos}</span>
+                <span class="text-xs text-slate-400 font-mono">${item.phonetic}</span>
+              </div>
+              <span class="inline-block mt-1 text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${item.category}</span>
+            </div>
 
-      const container = document.getElementById('bankWordList');
-      if (list.length === 0) {
-        container.innerHTML = `<div class="text-center py-10 bg-white rounded-2xl border border-slate-200 text-slate-400 text-sm">找不到符合搜尋條件的單字</div>`;
-        return;
-      }
-      container.innerHTML = list.map(w => createWordCardHTML(w, false)).join('');
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${
+                state.globalMask
+                  ? `<button onclick="toggleRevealCard('${item.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border ${isMasked ? "bg-amber-50 text-amber-700 border-amber-200" : "bg-slate-100 text-slate-600 border-slate-200"}">
+                      ${isMasked ? "👁️ 顯示答案" : "🙈 遮住"}
+                    </button>`
+                  : ""
+              }
+              <button onclick="speakText('${safeWord}', 'word', this)" aria-label="播放單字發音" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-700 flex items-center justify-center text-base transition">
+                🔊
+              </button>
+            </div>
+          </div>
+
+          <!-- 中文意思與例句區（支援自測遮罩） -->
+          <div class="mt-2.5 ${isMasked ? "blur-xs select-none opacity-40 pointer-events-none" : ""} transition-all duration-200">
+            <p class="text-base font-extrabold text-slate-800">${item.meaning}</p>
+            <div class="mt-2 bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs text-slate-700 italic leading-relaxed flex-1">${item.sentence}</p>
+                <button onclick="speakText('${safeSent}', 'sentence', this)" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:border-amber-400 text-[11px] font-bold text-slate-600 shrink-0 transition">
+                  🔊 例句
+                </button>
+              </div>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${item.translation}</p>
+            </div>
+          </div>
+
+          <!-- 互斥狀態按鈕 -->
+          <div class="mt-3 pt-2.5 border-t border-slate-100 grid grid-cols-2 gap-2">
+            <button onclick="toggleWordStatus('${item.id}', 'mastered')" class="py-2 rounded-xl text-xs font-extrabold border transition ${masteredBtnClass}">
+              ✓ 已學會
+            </button>
+            <button onclick="toggleWordStatus('${item.id}', 'review')" class="py-2 rounded-xl text-xs font-extrabold border transition ${reviewBtnClass}">
+              ↻ 需複習
+            </button>
+          </div>
+        </article>
+      `;
     }
 
-    // =========================================================================
-    // 7. 10 題多益實戰小測驗引擎
-    // =========================================================================
-    function startQuiz(mode) {
-      let pool = [];
-      if (mode === 'review') {
-        pool = appState.vocabList.filter(w => appState.statusMap[w.id] === 'review');
-        if (pool.length < 4) {
-          pool = appState.vocabList.filter(w => appState.statusMap[w.id] !== 'learned');
-        }
+    function toggleWordStatus(wordId, targetStatus) {
+      if (state.statusMap[wordId] === targetStatus) {
+        delete state.statusMap[wordId];
       } else {
-        pool = appState.vocabList.filter(w => w.day === appState.currentDay);
+        state.statusMap[wordId] = targetStatus;
       }
-
-      if (pool.length < 4) {
-        pool = [...appState.vocabList];
-      }
-
-      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
-      quizQuestions = shuffled.map(target => {
-        const distractors = appState.vocabList
-          .filter(w => w.id !== target.id)
-          .sort(() => Math.random() - 0.5)
-          .slice(0, 3);
-        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
-        return { target, options };
-      });
-
-      currentQuizIndex = 0;
-      quizScore = 0;
-
-      document.getElementById('quizQuestionArea').classList.remove('hidden');
-      document.getElementById('quizResultArea').classList.add('hidden');
-      document.getElementById('quizModal').classList.remove('hidden');
-      renderQuizQuestion();
-    }
-
-    function renderQuizQuestion() {
-      const q = quizQuestions[currentQuizIndex];
-      document.getElementById('quizProgressText').textContent = `${currentQuizIndex + 1} / ${quizQuestions.length}`;
-      document.getElementById('quizTypeBadge').textContent = q.target.category;
-      document.getElementById('quizPromptWord').textContent = q.target.word;
-      document.getElementById('quizPromptSub').textContent = `(${q.target.pos}) 請選出最符合此多益高頻字彙的中文釋義：`;
-      document.getElementById('quizExplanationBox').classList.add('hidden');
-
-      const optionsBox = document.getElementById('quizOptionsList');
-      optionsBox.innerHTML = q.options.map((opt, idx) => `
-        <button onclick="handleQuizAnswer(${opt.id}, this)" class="quiz-opt-btn w-full text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-amber-50/60 border border-slate-200 text-sm text-slate-800 font-medium transition flex items-center gap-3 active:scale-[0.99]">
-          <span class="w-6 h-6 rounded-full bg-white border border-slate-300 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${['A', 'B', 'C', 'D'][idx]}</span>
-          <span>${opt.meaning}</span>
-        </button>
-      `).join('');
-    }
-
-    function speakQuizWord() {
-      if (quizQuestions[currentQuizIndex]) {
-        speakText(quizQuestions[currentQuizIndex].target.word);
-      }
-    }
-
-    function handleQuizAnswer(selectedId, btnEl) {
-      const q = quizQuestions[currentQuizIndex];
-      const isCorrect = selectedId === q.target.id;
-
-      document.querySelectorAll('.quiz-opt-btn').forEach(b => b.disabled = true);
-
-      if (isCorrect) {
-        quizScore += 10;
-        btnEl.classList.remove('bg-slate-50', 'border-slate-200');
-        btnEl.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800', 'font-bold');
-      } else {
-        btnEl.classList.remove('bg-slate-50', 'border-slate-200');
-        btnEl.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-800');
-        appState.statusMap[q.target.id] = 'review';
-        saveState();
-        updateDashboard();
-      }
-
-      const expBox = document.getElementById('quizExplanationBox');
-      expBox.innerHTML = `<strong>${isCorrect ? '✅ 答對！' : '❌ 正解：' + q.target.word}</strong> — ${q.target.meaning}<br><span class="text-slate-500 italic">${q.target.example}</span>`;
-      expBox.classList.remove('hidden');
-
-      setTimeout(() => {
-        currentQuizIndex++;
-        if (currentQuizIndex < quizQuestions.length) {
-          renderQuizQuestion();
-        } else {
-          showQuizResult();
-        }
-      }, 1150);
-    }
-
-    function showQuizResult() {
-      document.getElementById('quizQuestionArea').classList.add('hidden');
-      document.getElementById('quizResultArea').classList.remove('hidden');
-
-      const finalScore = Math.round((quizScore / (quizQuestions.length * 10)) * 100);
-      document.getElementById('quizFinalScore').textContent = finalScore;
-      document.getElementById('quizResultTitle').textContent =
-        finalScore >= 80 ? '太強了！穩步邁向 850+ 金色證書' : '完成測驗！錯題已自動加入需複習';
-    }
-
-    function closeQuizModal() {
-      document.getElementById('quizModal').classList.add('hidden');
-      renderCurrentView();
-    }
-
-    // =========================================================================
-    // 8. 新單字防重複匯入與設定管理
-    // =========================================================================
-    function openImportModal() {
-      document.getElementById('importModal').classList.remove('hidden');
-    }
-
-    function closeImportModal() {
-      document.getElementById('importModal').classList.add('hidden');
-    }
-
-    function loadSampleBatch() {
-      const existingWords = new Set(appState.vocabList.map(w => w.word.toLowerCase()));
-      const newOnes = EXTRA_SAMPLE_BATCH.filter(w => !existingWords.has(w.word.toLowerCase()));
-
-      if (newOnes.length === 0) {
-        showToast('ℹ️', '擴充包單字已全部在字庫中，無重複新增');
-        return;
-      }
-
-      const nextDay = getMaxDay() + 1;
-      let maxId = Math.max(...appState.vocabList.map(w => w.id), 0);
-
-      newOnes.forEach(item => {
-        maxId++;
-        appState.vocabList.push({
-          id: maxId,
-          day: nextDay,
-          ...item
-        });
-      });
-
-      appState.currentDay = nextDay;
       saveState();
-      updateDashboard();
-      closeImportModal();
-      switchTab('daily');
-      showToast('🎉', `成功新增 ${newOnes.length} 個不重複單字至 Day ${nextDay}！`);
+      renderHeader();
+      renderTodayView();
+      if (reviewSubMode === "list") renderReviewList();
     }
 
-    function processImportWords() {
-      const raw = document.getElementById('importTextarea').value.trim();
-      if (!raw) {
-        showToast('⚠️', '請先貼上單字內容');
+    function toggleGlobalMask() {
+      state.globalMask = !state.globalMask;
+      revealedSet.clear();
+      saveState();
+      renderHeader();
+      renderTodayView();
+      if (reviewSubMode === "list") renderReviewList();
+    }
+
+    function toggleRevealCard(wordId) {
+      if (revealedSet.has(wordId)) revealedSet.delete(wordId);
+      else revealedSet.add(wordId);
+      renderTodayView();
+      if (reviewSubMode === "list") renderReviewList();
+    }
+
+    function changeDay(delta) {
+      const { maxNavDays } = getScheduleMeta();
+      const next = currentDayIndex + delta;
+      if (next >= 0 && next < maxNavDays) {
+        currentDayIndex = next;
+        revealedSet.clear();
+        renderTodayView();
+      }
+    }
+
+    function selectDayFromDropdown(val) {
+      currentDayIndex = parseInt(val, 10) || 0;
+      revealedSet.clear();
+      renderTodayView();
+    }
+
+    function jumpToToday() {
+      const { todayDayIdx } = getScheduleMeta();
+      currentDayIndex = todayDayIdx;
+      revealedSet.clear();
+      switchTab("today");
+    }
+
+    // ==========================================
+    // 7. 分頁切換與專注複習 / 3D 閃卡
+    // ==========================================
+    function switchTab(tab) {
+      document.getElementById("tabToday").classList.toggle("hidden", tab !== "today");
+      document.getElementById("tabReview").classList.toggle("hidden", tab !== "review");
+      document.getElementById("tabLibrary").classList.toggle("hidden", tab !== "library");
+
+      document.getElementById("navToday").className =
+        tab === "today"
+          ? "flex flex-col items-center justify-center gap-0.5 text-amber-600 font-extrabold"
+          : "flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold";
+      document.getElementById("navReview").className =
+        tab === "review"
+          ? "flex flex-col items-center justify-center gap-0.5 text-amber-600 font-extrabold"
+          : "flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold";
+      document.getElementById("navLibrary").className =
+        tab === "library"
+          ? "flex flex-col items-center justify-center gap-0.5 text-amber-600 font-extrabold"
+          : "flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold";
+
+      if (tab === "today") renderTodayView();
+      if (tab === "review") {
+        renderReviewList();
+        initFlashcards();
+      }
+      if (tab === "library") renderLibrary();
+    }
+
+    function setReviewSubMode(mode) {
+      reviewSubMode = mode;
+      const btnList = document.getElementById("btnSubReviewList");
+      const btnFc = document.getElementById("btnSubFlashcard");
+      if (mode === "list") {
+        btnList.className = "py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition";
+        btnFc.className = "py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:bg-slate-100 transition";
+        document.getElementById("reviewListContainer").classList.remove("hidden");
+        document.getElementById("flashcardContainer").classList.add("hidden");
+        renderReviewList();
+      } else {
+        btnFc.className = "py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition";
+        btnList.className = "py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:bg-slate-100 transition";
+        document.getElementById("reviewListContainer").classList.add("hidden");
+        document.getElementById("flashcardContainer").classList.remove("hidden");
+        initFlashcards();
+      }
+    }
+
+    function renderReviewList() {
+      const reviewWords = VOCAB_DATA.filter((w) => state.statusMap[w.id] === "review");
+      const container = document.getElementById("reviewListContainer");
+      if (reviewWords.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 card-shadow border border-slate-100 text-center space-y-2">
+            <div class="text-3xl">✨</div>
+            <h3 class="text-sm font-extrabold text-slate-900">目前沒有標記「需複習」的單字</h3>
+            <p class="text-xs text-slate-500">在每日單字卡片按下「↻ 需複習」後，所有不熟的單字都會自動集中到這裡供您重點突破。</p>
+          </div>
+        `;
         return;
       }
+      container.innerHTML = reviewWords.map((item) => createWordCardHTML(item)).join("");
+    }
 
-      const existingWords = new Set(appState.vocabList.map(w => w.word.toLowerCase()));
-      const nextDay = getMaxDay() + 1;
-      let maxId = Math.max(...appState.vocabList.map(w => w.id), 0);
-      let addedCount = 0;
-      let dupCount = 0;
-
-      if (raw.startsWith('[')) {
-        try {
-          const parsedArr = JSON.parse(raw);
-          parsedArr.forEach(item => {
-            if (!item.word) return;
-            if (existingWords.has(item.word.toLowerCase())) {
-              dupCount++;
-              return;
-            }
-            existingWords.add(item.word.toLowerCase());
-            maxId++;
-            addedCount++;
-            appState.vocabList.push({
-              id: maxId,
-              day: nextDay,
-              word: item.word,
-              pos: item.pos || 'noun',
-              phonetic: item.phonetic || '',
-              category: item.category || '正式商務',
-              meaning: item.meaning || '',
-              example: item.example || '',
-              exampleZh: item.exampleZh || ''
-            });
-          });
-        } catch (e) {
-          showToast('⚠️', 'JSON 格式有誤，請檢查括號與引號');
-          return;
-        }
+    function initFlashcards() {
+      const scope = document.getElementById("flashcardScope").value;
+      if (scope === "review") {
+        fcList = VOCAB_DATA.filter((w) => state.statusMap[w.id] === "review");
+        if (fcList.length === 0) fcList = getWordsForDay(currentDayIndex);
+      } else if (scope === "today") {
+        fcList = getWordsForDay(currentDayIndex);
       } else {
-        const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
-        lines.forEach(line => {
-          const parts = line.split('|').map(p => p.trim());
-          if (parts.length >= 3) {
-            const word = parts[0];
-            if (existingWords.has(word.toLowerCase())) {
-              dupCount++;
-              return;
-            }
-            existingWords.add(word.toLowerCase());
-            maxId++;
-            addedCount++;
-            appState.vocabList.push({
-              id: maxId,
-              day: nextDay,
-              word: word,
-              pos: parts[1] || 'noun',
-              phonetic: '',
-              category: '正式商務',
-              meaning: parts[2] || '',
-              example: parts[3] || `We need to review ${word} before the meeting.`,
-              exampleZh: parts[4] || '我們需要在會議前檢視這個項目。'
-            });
-          }
-        });
+        fcList = VOCAB_DATA.filter((w) => state.statusMap[w.id]);
+        if (fcList.length === 0) fcList = VOCAB_DATA.slice(0, 20);
       }
+      if (fcList.length === 0) fcList = VOCAB_DATA.slice(0, 12);
+      fcIndex = 0;
+      renderFlashcard();
+    }
 
-      if (addedCount > 0) {
-        appState.currentDay = nextDay;
-        saveState();
-        updateDashboard();
-        document.getElementById('importTextarea').value = '';
-        closeImportModal();
-        switchTab('daily');
-        showToast('✅', `匯入 ${addedCount} 字（自動過濾 ${dupCount} 個重複字）`);
-      } else {
-        showToast('⚠️', '未偵測到有效新單字，或單字皆已存在字庫中');
+    function renderFlashcard() {
+      document.getElementById("flashcardInner").classList.remove("rotate-y-180");
+      if (fcList.length === 0) return;
+      const item = fcList[fcIndex];
+      document.getElementById("flashcardCounter").textContent = `${fcIndex + 1} / ${fcList.length}`;
+      document.getElementById("fcCategory").textContent = item.category;
+      document.getElementById("fcWord").textContent = item.word;
+      document.getElementById("fcPhonetic").textContent = item.phonetic;
+      document.getElementById("fcPos").textContent = item.pos;
+      document.getElementById("fcWordBack").textContent = item.word;
+      document.getElementById("fcMeaning").textContent = item.meaning;
+      document.getElementById("fcSentence").textContent = item.sentence;
+      document.getElementById("fcTranslation").textContent = item.translation;
+    }
+
+    function flipFlashcard() {
+      document.getElementById("flashcardInner").classList.toggle("rotate-y-180");
+    }
+
+    function speakCurrentFlashcard(mode, btn) {
+      if (fcList.length === 0) return;
+      const item = fcList[fcIndex];
+      speakText(mode === "word" ? item.word : item.sentence, mode, btn);
+    }
+
+    function prevFlashcard() {
+      if (fcList.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+      renderFlashcard();
+    }
+
+    function markFlashcardStatus(status) {
+      if (fcList.length === 0) return;
+      const item = fcList[fcIndex];
+      state.statusMap[item.id] = status;
+      saveState();
+      renderHeader();
+      fcIndex = (fcIndex + 1) % fcList.length;
+      renderFlashcard();
+    }
+
+    // ==========================================
+    // 8. 完整字庫搜尋與進度備份
+    // ==========================================
+    function renderLibrary() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filter = document.getElementById("libraryFilter").value;
+
+      const filtered = VOCAB_DATA.filter((item) => {
+        const st = state.statusMap[item.id] || "unmarked";
+        if (filter !== "all" && st !== filter) return false;
+        if (!q) return true;
+        return (
+          item.word.toLowerCase().includes(q) ||
+          item.meaning.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
+      });
+
+      document.getElementById("libraryCountInfo").textContent = `顯示 ${filtered.length} / ${VOCAB_DATA.length} 個不重複單字`;
+      const slice = filtered.slice(0, 80); // 效能保護，最多一次渲染 80 筆
+      const listEl = document.getElementById("libraryList");
+      listEl.innerHTML = slice.map((item) => createWordCardHTML(item)).join("");
+      if (filtered.length > 80) {
+        listEl.innerHTML += `<p class="text-center text-xs text-slate-400 py-3">為保持手機流暢度，僅顯示前 80 筆符合結果，請輸入關鍵字精準搜尋。</p>`;
       }
     }
 
+    function exportProgress() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        app: "TOEIC_850_Master",
+        state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `toeic_progress_${formatYMD(getTodayLocal())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importProgress(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.state) {
+            state = { ...state, ...parsed.state };
+            saveState();
+            const { todayDayIdx } = getScheduleMeta();
+            currentDayIndex = todayDayIdx;
+            renderHeader();
+            populateDayDropdown();
+            renderTodayView();
+            renderLibrary();
+            alert("✅ 學習進度已成功還原！");
+          } else {
+            alert("❌ 檔案格式不正確");
+          }
+        } catch (err) {
+          alert("❌ 讀取備份檔案失敗");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==========================================
+    // 9. 個人排程設定彈窗
+    // ==========================================
     function openSettingsModal() {
-      document.getElementById('settingTargetScore').value = appState.settings.targetScore;
-      document.getElementById('settingExamDate').value = appState.settings.examDate;
-      document.getElementById('settingMorningTime').value = appState.settings.morningTime;
-      document.getElementById('settingEveningTime').value = appState.settings.eveningTime;
-      document.getElementById('settingsModal').classList.remove('hidden');
+      document.getElementById("cfgTargetScore").value = state.settings.targetScore;
+      document.getElementById("cfgStartDate").value = state.settings.startDate;
+      document.getElementById("cfgTargetDate").value = state.settings.targetDate;
+      document.getElementById("cfgDailyQuota").value = state.settings.dailyQuota;
+      document.getElementById("settingsModal").classList.remove("hidden");
     }
 
     function closeSettingsModal() {
-      document.getElementById('settingsModal').classList.add('hidden');
+      document.getElementById("settingsModal").classList.add("hidden");
+    }
+
+    function resetDefaultSettings() {
+      document.getElementById("cfgTargetScore").value = DEFAULT_SETTINGS.targetScore;
+      document.getElementById("cfgStartDate").value = DEFAULT_SETTINGS.startDate;
+      document.getElementById("cfgTargetDate").value = DEFAULT_SETTINGS.targetDate;
+      document.getElementById("cfgDailyQuota").value = DEFAULT_SETTINGS.dailyQuota;
     }
 
     function saveSettings() {
-      appState.settings.targetScore = parseInt(document.getElementById('settingTargetScore').value) || 850;
-      appState.settings.examDate = document.getElementById('settingExamDate').value || '2027-04-22';
-      appState.settings.morningTime = document.getElementById('settingMorningTime').value || '07:30';
-      appState.settings.eveningTime = document.getElementById('settingEveningTime').value || '20:00';
+      const startVal = document.getElementById("cfgStartDate").value || DEFAULT_SETTINGS.startDate;
+      const targetVal = document.getElementById("cfgTargetDate").value || DEFAULT_SETTINGS.targetDate;
+      state.settings = {
+        targetScore: parseInt(document.getElementById("cfgTargetScore").value, 10) || 850,
+        startDate: startVal,
+        targetDate: targetVal,
+        dailyQuota: parseInt(document.getElementById("cfgDailyQuota").value, 10) || 12
+      };
       saveState();
-      updateDashboard();
+      const { todayDayIdx } = getScheduleMeta();
+      currentDayIndex = todayDayIdx;
+      renderHeader();
+      populateDayDropdown();
+      renderTodayView();
       closeSettingsModal();
-      showToast('✅', '已更新多益目標與提醒設定');
     }
 
-    function resetAllProgress() {
-      appState.statusMap = {};
-      appState.revealedIds = {};
-      saveState();
-      updateDashboard();
-      renderCurrentView();
-      closeSettingsModal();
-      showToast('🔄', '已重置所有單字學習標記');
+    // ==========================================
+    // 10. 每日 10 題多益實戰小測驗
+    // ==========================================
+    function startDailyQuiz(forceAll = false) {
+      let pool = forceAll ? [...VOCAB_DATA] : getWordsForDay(currentDayIndex);
+      if (pool.length < 4) pool = [...VOCAB_DATA];
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+
+      quizQuestions = shuffled.map((target) => {
+        const distractors = VOCAB_DATA.filter((w) => w.id !== target.id)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3)
+          .map((d) => d.meaning);
+        const options = [target.meaning, ...distractors].sort(() => Math.random() - 0.5);
+        return {
+          word: target.word,
+          phonetic: target.phonetic,
+          pos: target.pos,
+          correct: target.meaning,
+          options
+        };
+      });
+
+      quizCurrent = 0;
+      quizScore = 0;
+      document.getElementById("quizModal").classList.remove("hidden");
+      renderQuizQuestion();
     }
 
-    function triggerScheduleNotification() {
-      showToast('🌙', `晚間 ${appState.settings.eveningTime} 複習提醒：請逐一檢核今日單字！`);
+    function closeQuizModal() {
+      document.getElementById("quizModal").classList.add("hidden");
     }
 
-    // =========================================================================
-    // 9. Toast 輕量提示工具
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(icon, msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastIcon').textContent = icon;
-      document.getElementById('toastMsg').textContent = msg;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
+    function renderQuizQuestion() {
+      const body = document.getElementById("quizBody");
+      if (quizCurrent >= quizQuestions.length) {
+        document.getElementById("quizProgressText").textContent = "測驗完成！";
+        body.innerHTML = `
+          <div class="text-center py-4 space-y-3">
+            <div class="text-4xl">🎯</div>
+            <h4 class="text-xl font-black text-slate-900">得分：${quizScore} / ${quizQuestions.length}</h4>
+            <p class="text-xs text-slate-500">答錯的單字建議回到卡片標記「↻ 需複習」，考前再集中衝刺！</p>
+            <button onclick="closeQuizModal()" class="w-full py-3 rounded-2xl bg-slate-900 text-white font-extrabold text-xs">
+              完成並返回學習
+            </button>
+          </div>
+        `;
+        return;
+      }
 
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2600);
+      const q = quizQuestions[quizCurrent];
+      document.getElementById("quizProgressText").textContent = `第 ${quizCurrent + 1} / ${quizQuestions.length} 題`;
+      const safeWord = q.word.replace(/'/g, "\\'");
+
+      body.innerHTML = `
+        <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-100">
+          <div class="flex items-center justify-center gap-2">
+            <h4 class="text-2xl font-black text-slate-900">${q.word}</h4>
+            <button onclick="speakText('${safeWord}', 'word', this)" class="w-8 h-8 rounded-full bg-white border border-slate-200 text-sm">🔊</button>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">${q.pos} ${q.phonetic}</p>
+        </div>
+        <div class="space-y-2">
+          ${q.options
+            .map(
+              (opt) => `
+            <button onclick="answerQuiz(this, '${opt.replace(/'/g, "\\'")}', '${q.correct.replace(/'/g, "\\'")}')" class="w-full text-left p-3.5 rounded-2xl border border-slate-200 hover:border-amber-400 text-xs font-bold text-slate-800 transition">
+              ${opt}
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+      `;
     }
 
-    // 啟動初始化
-    window.addEventListener('DOMContentLoaded', () => {
+    function answerQuiz(btn, chosen, correct) {
+      const buttons = document.querySelectorAll("#quizBody button");
+      buttons.forEach((b) => (b.disabled = true));
+      if (chosen === correct) {
+        quizScore++;
+        btn.className = "w-full text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-xs font-extrabold text-emerald-800";
+      } else {
+        btn.className = "w-full text-left p-3.5 rounded-2xl border-2 border-rose-500 bg-rose-50 text-xs font-extrabold text-rose-800";
+      }
+      setTimeout(() => {
+        quizCurrent++;
+        renderQuizQuestion();
+      }, 750);
+    }
+
+    // ==========================================
+    // 11. 初始化啟動
+    // ==========================================
+    window.addEventListener("DOMContentLoaded", () => {
       loadState();
-      updateDashboard();
-      updateAccentButtons();
-      switchTab('daily');
+      const { todayDayIdx } = getScheduleMeta();
+      currentDayIndex = todayDayIdx;
+      renderHeader();
+      populateDayDropdown();
+      renderTodayView();
     });
   </script>
 </body>

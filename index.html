@@ -142,10 +142,20 @@
   <!-- 主內容區 -->
   <main class="max-w-lg mx-auto px-4 pt-3">
 
-    <!-- 分頁 1：今日單字 -->
+    <!-- 分頁 1：今日單字 & 主題分類快速檢索 -->
     <section id="tabToday" class="space-y-3">
-      <!-- 日期導覽列 -->
-      <div class="bg-white rounded-2xl p-3 card-shadow border border-slate-100">
+
+      <!-- 主題分類快速檢索橫向膠囊列 -->
+      <div class="bg-white rounded-2xl p-2.5 card-shadow border border-slate-100">
+        <div class="flex items-center justify-between px-1 mb-1.5">
+          <span class="text-[11px] font-extrabold text-slate-500">🏷️ 主題分類快速檢索（左右滑動切換）</span>
+          <span id="activeCategoryHint" class="text-[10px] font-bold text-indigo-600">目前：每日排程模式</span>
+        </div>
+        <div id="categoryChipBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <!-- 模式 A：日期導覽列（預設模式） -->
+      <div id="dateNavCard" class="bg-white rounded-2xl p-3 card-shadow border border-slate-100">
         <div class="flex items-center justify-between gap-2">
           <button onclick="changeDay(-1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700 transition">
             ‹
@@ -183,7 +193,36 @@
         </div>
       </div>
 
-      <!-- 當日單字卡片列表 -->
+      <!-- 模式 B：分類檢索控制卡（點選任一分類膠囊時顯示） -->
+      <div id="categoryBannerCard" class="hidden bg-white rounded-2xl p-3.5 card-shadow border border-indigo-200 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h2 id="catBannerTitle" class="text-base font-extrabold text-slate-900">💼 商務營運與談判</h2>
+              <span id="catBannerCount" class="text-[11px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full">0 詞</span>
+            </div>
+            <p id="catBannerSub" class="text-xs text-slate-500 mt-0.5">已學會 0 · 需複習 0</p>
+          </div>
+          <button onclick="selectCategoryFilter('schedule')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-extrabold text-slate-700 shrink-0">
+            ← 返回每日進度
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="catQuickSearch" type="text" oninput="renderTodayView()" placeholder="🔍 在此分類中篩選單字或中文..." class="flex-1 text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500" />
+          <select id="catStatusFilter" onchange="renderTodayView()" class="text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-slate-700">
+            <option value="all">全部狀態</option>
+            <option value="unmarked">未標記</option>
+            <option value="review">↻ 需複習</option>
+            <option value="mastered">✓ 已學會</option>
+          </select>
+          <button onclick="startCategoryQuiz()" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold px-3 py-2 rounded-xl shadow-sm shrink-0">
+            📝 測驗
+          </button>
+        </div>
+      </div>
+
+      <!-- 當日 / 分類單字卡片列表 -->
       <div id="todayWordList" class="space-y-3"></div>
     </section>
 
@@ -273,9 +312,14 @@
     <section id="tabLibrary" class="hidden space-y-3">
       <div class="bg-white rounded-2xl p-3.5 card-shadow border border-slate-100 space-y-2.5">
         <div class="flex items-center gap-2">
-          <input id="searchInput" type="text" oninput="renderLibrary()" placeholder="🔍 搜尋英文單字、中文意思或分類..." class="flex-1 text-xs bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-amber-500" />
-          <select id="libraryFilter" onchange="renderLibrary()" class="text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2.5 text-slate-700">
-            <option value="all">全部狀態</option>
+          <input id="searchInput" type="text" oninput="renderLibrary()" placeholder="🔍 搜尋英文單字、中文意思或標籤..." class="flex-1 text-xs bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-amber-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="libraryCategoryFilter" onchange="renderLibrary()" class="text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-slate-700">
+            <option value="all">🏷️ 全部分類主題</option>
+          </select>
+          <select id="libraryFilter" onchange="renderLibrary()" class="text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-slate-700">
+            <option value="all">全部學習狀態</option>
             <option value="mastered">✓ 已學會</option>
             <option value="review">↻ 需複習</option>
             <option value="unmarked">未標記</option>
@@ -308,7 +352,7 @@
     <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
       <button onclick="switchTab('today')" id="navToday" class="flex flex-col items-center justify-center gap-0.5 text-amber-600 font-extrabold">
         <span class="text-lg leading-none">📖</span>
-        <span class="text-[11px]">今日單字</span>
+        <span class="text-[11px]">今日與分類</span>
       </button>
       <button onclick="switchTab('review')" id="navReview" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold">
         <span class="text-lg leading-none">🗂️</span>
@@ -374,7 +418,7 @@
     </div>
   </div>
 
-  <!-- 每日小測驗彈窗 -->
+  <!-- 每日 / 分類小測驗彈窗 -->
   <div id="quizModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -395,8 +439,7 @@
   <!-- 主應用程式邏輯 -->
   <script>
     // ==========================================
-    // 1. 內建第 1 批精選多益 850+ 核心字庫（約 300 詞）
-    // 格式：單字|音標|詞性|中文意思|英文例句|中文翻譯|主題分類
+    // 1. 內建第 1 批精選多益 850+ 核心字庫
     // ==========================================
     const RAW_VOCAB_LIST = [
       "abundant|/əˈbʌndənt/|adj.|豐富的；充裕的|The region has abundant natural resources for renewable energy.|該地區擁有豐富的再生能源自然資源。|企業永續",
@@ -413,7 +456,7 @@
       "adequate|/ˈædɪkwət/|adj.|充足的；適當的|Ensure there is adequate lighting in all warehouse aisles.|請確保所有倉庫走道都有充足的照明。|工安管理",
       "adhere|/ədˈhɪr/|v.|遵守；黏附（搭配 to）|All suppliers must strictly adhere to our code of conduct.|所有供應商都必須嚴格遵守我們的行為準則。|法規遵循",
       "adjacent|/əˈdʒeɪsnt/|adj.|鄰近的；毗連的|The new research center is located adjacent to the main campus.|新研究中心位於主園區毗連的地段。|設施位置",
-      "adjourn|/əˈdʒɜːrn/|v.|休會；延期|The chairperson voted to adjourn the meeting until Thursday.|主席決定休會，延至週四繼續開會。|會議流程",
+      "adjourn|/əˈdʒɜːrn/|v.|休會；延期|The chairperson voted to adjourn the meeting until Thursday.|主席決定休會，延至週二繼續開會。|會議流程",
       "adjust|/əˈdʒʌst/|v.|調整；適應|We must adjust our pricing strategy to reflect higher shipping costs.|我們必須調整定價策略以反映較高的運費。|定價策略",
       "administer|/ədˈmɪnɪstər/|v.|管理；執行；發放|Human resources will administer the annual employee engagement survey.|人力資源部將負責執行年度員工敬業度調查。|人資行政",
       "adopt|/əˈdɑːpt/|v.|採用；採納|Several factories have adopted automated quality inspection systems.|多家工廠已採用自動化品質檢測系統。|智慧製造",
@@ -564,10 +607,39 @@
     ];
 
     // ==========================================
-    // 2. 合併外掛批次並執行不分大小寫嚴格去重
+    // 2. 合併外掛批次、分類標準化與嚴格去重
     // ==========================================
     if (Array.isArray(window.EXTRA_VOCAB_BATCHES)) {
       RAW_VOCAB_LIST.push(...window.EXTRA_VOCAB_BATCHES);
+    }
+
+    // 將上百個細分標籤歸納為 10 大多益高頻主題群組（同時保留原始細標籤顯示於卡片上）
+    const CATEGORY_GROUPS = [
+      { key: "schedule", label: "📅 今日排程" },
+      { key: "ops", label: "💼 商務營運與談判" },
+      { key: "finance", label: "💰 財務會計與金融" },
+      { key: "legal", label: "⚖️ 合約法務與合規" },
+      { key: "mfg", label: "🏭 製造品管與工安" },
+      { key: "supply", label: "🚚 物流採購與供應鏈" },
+      { key: "hr", label: "👥 人資招募與職場" },
+      { key: "mkt", label: "📣 行銷公關與零售" },
+      { key: "tech", label: "💻 科技資訊與研發" },
+      { key: "admin", label: "✈️ 差旅飯店與行政" },
+      { key: "grammar", label: "⚡ 片語動詞與易混淆字" }
+    ];
+
+    function mapToGroupKey(rawCat) {
+      const c = rawCat || "";
+      if (/片語動詞|易混淆字|商務搭配詞|商務慣用語/.test(c)) return "grammar";
+      if (/財|會計|金融|稅|投資|預算|股|融資|授信|匯|銀行|保險|帳|報銷|定價|成本|營收|獲利|經濟|基金|補助|債|破產/.test(c)) return "finance";
+      if (/法|合約|條款|合規|稽核|仲裁|專利|智慧財產|保密|訴訟|隱私|違約|許可|認證|反托拉斯|管轄/.test(c)) return "legal";
+      if (/製造|品管|品質|工安|安全|廠|設備|環保|永續|ESG|綠|能源|減碳|工程|建築|地產|營建|維護|保養|化學|水資源|良率/.test(c)) return "mfg";
+      if (/物流|採購|供應鏈|倉儲|庫存|海運|空運|進出口|通關|貨|交期|運輸|包裝|盤點/.test(c)) return "supply";
+      if (/人資|招募|職場|員工|培訓|考核|薪酬|福利|勞資|面試|履歷|人才|晉升|假勤|組織|領導|團隊|工會/.test(c)) return "hr";
+      if (/行銷|公關|零售|品牌|廣告|客戶|客服|電商|銷售|業務|市場|促銷|展覽|商展|消費者|媒體/.test(c)) return "mkt";
+      if (/科技|資訊|軟體|研發|系統|AI|雲端|資安|網路|數據|數位|自動化|電池|半導體|創新/.test(c)) return "tech";
+      if (/差旅|飯店|住宿|會議|行政|書信|接待|交通|航空|辦公|設施|活動|餐飲|公告|文書/.test(c)) return "admin";
+      return "ops";
     }
 
     const VOCAB_DATA = (() => {
@@ -579,6 +651,7 @@
         const word = parts[0];
         const key = word.toLowerCase();
         if (!seen.has(key)) {
+          const rawCat = parts[6] || "商務核心";
           seen.set(key, {
             id: key,
             word: word,
@@ -587,7 +660,8 @@
             meaning: parts[3] || "",
             sentence: parts[4] || "",
             translation: parts[5] || "",
-            category: parts[6] || "商務核心"
+            category: rawCat,
+            groupKey: mapToGroupKey(rawCat)
           });
         }
       });
@@ -607,14 +681,15 @@
 
     let state = {
       settings: { ...DEFAULT_SETTINGS },
-      statusMap: {}, // { [wordId]: 'mastered' | 'review' }
+      statusMap: {},
       accent: "US",
       globalMask: false,
       streak: 1,
       lastStudyDate: ""
     };
 
-    let currentDayIndex = 0; // 0-based (0 = Day 1)
+    let currentDayIndex = 0;
+    let activeCategoryKey = "schedule"; // 'schedule' 或 CATEGORY_GROUPS 的 key
     let revealedSet = new Set();
     let reviewSubMode = "list";
     let fcList = [];
@@ -623,7 +698,6 @@
     let quizCurrent = 0;
     let quizScore = 0;
 
-    // 純本地日曆日期轉換（避免 UTC 時區偏移）
     function parseLocalYMD(ymdStr) {
       const [y, m, d] = (ymdStr || "2026-12-11").split("-").map(Number);
       return new Date(y, (m || 1) - 1, d || 1, 0, 0, 0, 0);
@@ -764,7 +838,6 @@
       const wordCount = text.trim().split(/\s+/).length;
       const isUK = state.accent === "UK";
 
-      // 單字或短片語（<= 3 字）優先使用詞典真人錄音流
       if (mode === "word" && wordCount <= 3) {
         const typeParam = isUK ? 1 : 2;
         const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=${typeParam}`;
@@ -774,7 +847,6 @@
           fallbackTTS(text, isUK);
         });
       } else {
-        // 整句例句使用瀏覽器高清英語語音，若無回應則切換長句音訊流備援
         fallbackTTS(text, isUK);
       }
     }
@@ -785,17 +857,19 @@
         utter.lang = isUK ? "en-GB" : "en-US";
         utter.rate = 0.94;
         const voices = window.speechSynthesis.getVoices();
-        const preferred = voices.find((v) =>
-          isUK
-            ? v.lang.includes("en-GB") && (v.name.includes("Daniel") || v.name.includes("Google") || v.name.includes("Natural"))
-            : v.lang.includes("en-US") && (v.name.includes("Samantha") || v.name.includes("Ava") || v.name.includes("Google") || v.name.includes("Natural"))
-        ) || voices.find((v) => v.lang.startsWith(isUK ? "en-GB" : "en-US"));
+        const preferred =
+          voices.find((v) =>
+            isUK
+              ? v.lang.includes("en-GB") && (v.name.includes("Daniel") || v.name.includes("Google") || v.name.includes("Natural"))
+              : v.lang.includes("en-US") && (v.name.includes("Samantha") || v.name.includes("Ava") || v.name.includes("Google") || v.name.includes("Natural"))
+          ) || voices.find((v) => v.lang.startsWith(isUK ? "en-GB" : "en-US"));
         if (preferred) utter.voice = preferred;
         window.speechSynthesis.speak(utter);
 
-        // 若 iOS 內建視窗靜默未觸發 onstart，0.4 秒後啟動線上長句備援
         let started = false;
-        utter.onstart = () => { started = true; };
+        utter.onstart = () => {
+          started = true;
+        };
         setTimeout(() => {
           if (!started && !window.speechSynthesis.speaking) {
             const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&le=eng`;
@@ -824,8 +898,57 @@
     }
 
     // ==========================================
-    // 6. 畫面渲染與互動控制
+    // 6. 主題分類膠囊列與畫面渲染
     // ==========================================
+    function renderCategoryChips() {
+      const bar = document.getElementById("categoryChipBar");
+      const libSelect = document.getElementById("libraryCategoryFilter");
+      const prevLibVal = libSelect.value;
+
+      // 統計各分類總數與已學會數
+      const counts = {};
+      const masteredCounts = {};
+      VOCAB_DATA.forEach((w) => {
+        counts[w.groupKey] = (counts[w.groupKey] || 0) + 1;
+        if (state.statusMap[w.id] === "mastered") {
+          masteredCounts[w.groupKey] = (masteredCounts[w.groupKey] || 0) + 1;
+        }
+      });
+
+      bar.innerHTML = CATEGORY_GROUPS.map((g) => {
+        const isActive = activeCategoryKey === g.key;
+        const countBadge =
+          g.key === "schedule"
+            ? ""
+            : ` <span class="opacity-75 text-[10px]">(${masteredCounts[g.key] || 0}/${counts[g.key] || 0})</span>`;
+        const cls = isActive
+          ? "bg-slate-900 text-white border-slate-900 shadow-xs"
+          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50 hover:border-amber-300";
+        return `
+          <button onclick="selectCategoryFilter('${g.key}')" class="px-3 py-1.5 rounded-full text-xs font-extrabold border whitespace-nowrap shrink-0 transition ${cls}">
+            ${g.label}${countBadge}
+          </button>
+        `;
+      }).join("");
+
+      // 同步更新完整字庫的分類下拉選單
+      libSelect.innerHTML =
+        `<option value="all">🏷️ 全部分類主題 (${VOCAB_DATA.length})</option>` +
+        CATEGORY_GROUPS.filter((g) => g.key !== "schedule")
+          .map((g) => `<option value="${g.key}">${g.label} (${counts[g.key] || 0})</option>`)
+          .join("");
+      if ([...libSelect.options].some((o) => o.value === prevLibVal)) {
+        libSelect.value = prevLibVal;
+      }
+    }
+
+    function selectCategoryFilter(key) {
+      activeCategoryKey = key;
+      revealedSet.clear();
+      renderCategoryChips();
+      renderTodayView();
+    }
+
     function renderHeader() {
       const { daysLeft } = getScheduleMeta();
       document.getElementById("headerTargetScore").textContent = state.settings.targetScore;
@@ -854,7 +977,6 @@
       document.getElementById("barMastered").style.width = `${(mastered / total) * 100}%`;
       document.getElementById("barReview").style.width = `${(review / total) * 100}%`;
 
-      // 美式/英式按鈕樣式
       const btnUS = document.getElementById("btnAccentUS");
       const btnUK = document.getElementById("btnAccentUK");
       if (state.accent === "US") {
@@ -865,7 +987,6 @@
         btnUS.className = "px-2.5 py-1 rounded-lg font-bold border transition bg-white text-slate-600 border-slate-200";
       }
 
-      // 自測遮罩總開關
       const btnMask = document.getElementById("btnGlobalMask");
       if (state.globalMask) {
         btnMask.textContent = "🙈 自測遮罩：開";
@@ -894,6 +1015,65 @@
     }
 
     function renderTodayView() {
+      const dateNavCard = document.getElementById("dateNavCard");
+      const catBannerCard = document.getElementById("categoryBannerCard");
+      const hintEl = document.getElementById("activeCategoryHint");
+      const listEl = document.getElementById("todayWordList");
+
+      // 若目前處於「主題分類檢索模式」
+      if (activeCategoryKey !== "schedule") {
+        dateNavCard.classList.add("hidden");
+        catBannerCard.classList.remove("hidden");
+
+        const groupObj = CATEGORY_GROUPS.find((g) => g.key === activeCategoryKey) || { label: "分類檢索" };
+        hintEl.textContent = `檢索中：${groupObj.label}`;
+
+        const allInCat = VOCAB_DATA.filter((w) => w.groupKey === activeCategoryKey);
+        const mCnt = allInCat.filter((w) => state.statusMap[w.id] === "mastered").length;
+        const rCnt = allInCat.filter((w) => state.statusMap[w.id] === "review").length;
+
+        document.getElementById("catBannerTitle").textContent = groupObj.label;
+        document.getElementById("catBannerCount").textContent = `共 ${allInCat.length} 詞`;
+        document.getElementById("catBannerSub").textContent = `✓ 已學會 ${mCnt} 詞 · ↻ 需複習 ${rCnt} 詞 · 未標記 ${allInCat.length - mCnt - rCnt} 詞`;
+
+        const q = (document.getElementById("catQuickSearch").value || "").trim().toLowerCase();
+        const stFilter = document.getElementById("catStatusFilter").value;
+
+        const filtered = allInCat.filter((item) => {
+          const st = state.statusMap[item.id] || "unmarked";
+          if (stFilter !== "all" && st !== stFilter) return false;
+          if (!q) return true;
+          return (
+            item.word.toLowerCase().includes(q) ||
+            item.meaning.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="bg-white rounded-3xl p-8 card-shadow border border-slate-100 text-center space-y-2">
+              <div class="text-3xl">🔍</div>
+              <h3 class="text-sm font-extrabold text-slate-900">此篩選條件下沒有符合的單字</h3>
+              <p class="text-xs text-slate-500">請清除搜尋關鍵字或切換上方的狀態篩選器。</p>
+            </div>
+          `;
+          return;
+        }
+
+        const displaySlice = filtered.slice(0, 100);
+        listEl.innerHTML = displaySlice.map((item) => createWordCardHTML(item)).join("");
+        if (filtered.length > 100) {
+          listEl.innerHTML += `<p class="text-center text-xs text-slate-400 py-3">為維持手機流暢度，顯示前 100 筆結果（共 ${filtered.length} 筆），可輸入關鍵字縮小範圍。</p>`;
+        }
+        return;
+      }
+
+      // 預設模式：每日進度排程
+      dateNavCard.classList.remove("hidden");
+      catBannerCard.classList.add("hidden");
+      hintEl.textContent = "目前：每日排程模式";
+
       const { todayDayIdx, vocabDays } = getScheduleMeta();
       document.getElementById("dayTitle").textContent = getDayDateLabel(currentDayIndex);
       document.getElementById("daySelector").value = currentDayIndex;
@@ -911,7 +1091,6 @@
       }
 
       const words = getWordsForDay(currentDayIndex);
-      const listEl = document.getElementById("todayWordList");
 
       if (words.length === 0) {
         document.getElementById("daySubtitle").textContent = `全庫 ${VOCAB_DATA.length} 詞新字進度已完成 · 進入考前總複習期`;
@@ -923,7 +1102,7 @@
             <div class="text-4xl">🏆</div>
             <h3 class="text-base font-extrabold text-slate-900">新單字進度已全數完成（共 ${vocabDays} 天課程）！</h3>
             <p class="text-xs text-slate-500 leading-relaxed">
-              接下來的日子系統為您安排為「考前黃金總複習週」，不會重複派發舊字混淆進度。建議立即前往專注複習區消滅「需複習」單字！
+              接下來的日子系統為您安排為「考前黃金總複習週」，您也可以透過上方的主題分類膠囊列針對弱點領域加強演練！
             </p>
             <div class="pt-2 flex justify-center gap-2">
               <button onclick="switchTab('review')" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">
@@ -938,7 +1117,6 @@
         return;
       }
 
-      // 統計當日主題與晚間複習完成度
       const categories = [...new Set(words.map((w) => w.category))].slice(0, 3).join(" · ");
       document.getElementById("daySubtitle").textContent = categories;
 
@@ -977,7 +1155,9 @@
                 <span class="text-xs font-bold text-indigo-600">${item.pos}</span>
                 <span class="text-xs text-slate-400 font-mono">${item.phonetic}</span>
               </div>
-              <span class="inline-block mt-1 text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">${item.category}</span>
+              <button onclick="selectCategoryFilter('${item.groupKey}')" class="inline-block mt-1 text-[10px] font-bold text-slate-600 hover:text-indigo-700 bg-slate-100 hover:bg-indigo-50 px-2 py-0.5 rounded-md transition">
+                🏷️ ${item.category}
+              </button>
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
@@ -1029,6 +1209,7 @@
       }
       saveState();
       renderHeader();
+      renderCategoryChips();
       renderTodayView();
       if (reviewSubMode === "list") renderReviewList();
     }
@@ -1068,7 +1249,9 @@
     function jumpToToday() {
       const { todayDayIdx } = getScheduleMeta();
       currentDayIndex = todayDayIdx;
+      activeCategoryKey = "schedule";
       revealedSet.clear();
+      renderCategoryChips();
       switchTab("today");
     }
 
@@ -1189,6 +1372,7 @@
       state.statusMap[item.id] = status;
       saveState();
       renderHeader();
+      renderCategoryChips();
       fcIndex = (fcIndex + 1) % fcList.length;
       renderFlashcard();
     }
@@ -1198,9 +1382,11 @@
     // ==========================================
     function renderLibrary() {
       const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const catFilter = document.getElementById("libraryCategoryFilter").value;
       const filter = document.getElementById("libraryFilter").value;
 
       const filtered = VOCAB_DATA.filter((item) => {
+        if (catFilter !== "all" && item.groupKey !== catFilter) return false;
         const st = state.statusMap[item.id] || "unmarked";
         if (filter !== "all" && st !== filter) return false;
         if (!q) return true;
@@ -1212,7 +1398,7 @@
       });
 
       document.getElementById("libraryCountInfo").textContent = `顯示 ${filtered.length} / ${VOCAB_DATA.length} 個不重複單字`;
-      const slice = filtered.slice(0, 80); // 效能保護，最多一次渲染 80 筆
+      const slice = filtered.slice(0, 80);
       const listEl = document.getElementById("libraryList");
       listEl.innerHTML = slice.map((item) => createWordCardHTML(item)).join("");
       if (filtered.length > 80) {
@@ -1248,6 +1434,7 @@
             const { todayDayIdx } = getScheduleMeta();
             currentDayIndex = todayDayIdx;
             renderHeader();
+            renderCategoryChips();
             populateDayDropdown();
             renderTodayView();
             renderLibrary();
@@ -1303,10 +1490,9 @@
     }
 
     // ==========================================
-    // 10. 每日 10 題多益實戰小測驗
+    // 10. 每日 / 分類 10 題多益實戰小測驗
     // ==========================================
-    function startDailyQuiz(forceAll = false) {
-      let pool = forceAll ? [...VOCAB_DATA] : getWordsForDay(currentDayIndex);
+    function buildAndLaunchQuiz(pool) {
       if (pool.length < 4) pool = [...VOCAB_DATA];
       const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
 
@@ -1329,6 +1515,16 @@
       quizScore = 0;
       document.getElementById("quizModal").classList.remove("hidden");
       renderQuizQuestion();
+    }
+
+    function startDailyQuiz(forceAll = false) {
+      const pool = forceAll ? [...VOCAB_DATA] : getWordsForDay(currentDayIndex);
+      buildAndLaunchQuiz(pool);
+    }
+
+    function startCategoryQuiz() {
+      const pool = VOCAB_DATA.filter((w) => w.groupKey === activeCategoryKey);
+      buildAndLaunchQuiz(pool);
     }
 
     function closeQuizModal() {
@@ -1401,6 +1597,7 @@
       const { todayDayIdx } = getScheduleMeta();
       currentDayIndex = todayDayIdx;
       renderHeader();
+      renderCategoryChips();
       populateDayDropdown();
       renderTodayView();
     });
